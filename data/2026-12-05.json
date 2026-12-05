@@ -1,0 +1,604 @@
+{
+  "date": "2026-12-05",
+  "repositories": [
+    {
+      "full_name": "anthropics/formal-math",
+      "html_url": "https://github.com/anthropics/formal-math",
+      "description": "",
+      "homepage": "",
+      "language": "Lean",
+      "stars": 1967,
+      "forks": 254,
+      "open_issues": 38,
+      "topics": [],
+      "license": "Apache-2.0",
+      "created_at": "2026-08-06T23:56:11Z",
+      "updated_at": "2026-12-05T08:59:12Z",
+      "pushed_at": "2026-12-02T18:17:04Z",
+      "archived": false,
+      "readme": "# formal-math\n\nMachine-checked Lean 4 formalizations published by Anthropic. Each subdirectory is a self-contained Lake project with its own toolchain pin, README and build instructions; build from inside the subdirectory. Projects follow the layout of the [Palomar](https://palomar-registry.org/) submission template (`Challenge.lean` / `Solution.lean` / `comparator.json` / `formalization.yaml` at the project root) and are submitted to Palomar with the subdirectory as the selected project; the licence file Palomar reads is this repository's root `LICENSE`.\n\n| Project | Statement | Lean / Mathlib |\n|---|---|---|\n| [`zeta23/`](zeta23/) | More than two thirds of the zeros of the Riemann zeta function are simple and on the critical line (Alpöge–Furman, arXiv:2608.13637) | `leanprover/lean4:v4.33.0-rc2` / Mathlib `v4.33.0-rc2` |\n| [`3sum-apsp/`](3sum-apsp/) | Programs of a word RAM solve 3SUM in O(n^1.9992) steps and the (min,+)-product and APSP in O(n^2.99942) steps, on integers of polynomial size; also bounds for Exact Triangle and Zero-Weight k-Clique, and further results of the paper, item by item (Alman–Vassilevska Williams, arXiv:2610.06783) | `leanprover/lean4:v4.33.1` / Mathlib `v4.33.1` |\n| [`eth/`](eth/) | One deterministic Turing machine counts the satisfying assignments of every k-CNF with m ≥ 2 clauses on n ≥ 4 variables, each of which occurs, in 2^O(min{k^2 n log log n/√log n, km/√log m}) steps, which refutes the Exponential Time Hypothesis (Claude, [paper](eth/paper.pdf) in the folder) | `leanprover/lean4:v4.33.1` / Mathlib `v4.33.1` |\n| [`vp-vnp/`](vp-vnp/) | For every field, circuits for the Hamiltonian cycle polynomial, and for the permanent outside characteristic 2, need more than m^(c (log m)^(1/3)) gates for all large m, also for approximating circuits; so VP ≠ VNP and VNP is not contained in the closure of VP (Claude, [paper](vp-vnp/paper.pdf) in the folder) | `leanprover/lean4:v4.33.1` / Mathlib `0df444a` |\n| [`lattices/`](lattices/) | The main theorems of four papers on lattice problems and lattice-based cryptography, among them galactic quasi-polynomial quantum algorithms for integral and module lattices, stated for programs of a quantum word RAM (Claude, [papers](lattices/papers/) in the folder) | `leanprover/lean4:v4.34.1` / Mathlib `d13f23b7` |\n| [`isp-hilbert-spaces/`](isp-hilbert-spaces/) | There is a bounded operator on ℓ² whose only closed invariant subspaces are {0} and ℓ², so the invariant subspace problem on separable complex Hilbert space has a negative answer (Claude, [paper](isp-hilbert-spaces/paper.pdf) in the folder) | `leanprover/lean4:v4.34.1` / Mathlib `v4.34.1` |\n\n`lattices/` is not submitted to Palomar for now. It has no `formalization.yaml`, and CI verifies it only in a manual run (`workflow_dispatch`, projects = `lattices`), at tool pins of its own ([`.github/pins/lattices.env`](.github/pins/lattices.env)).\n\n## CI\n\nPull requests and pushes to `main` run [`.github/workflows/lean-projects.yml`](.github/workflows/lean-projects.yml) on each project folder whose files changed, and only on those; a change confined to CI configuration or documentation (`.github/`, this README, ...) verifies nothing, except that a change of `.github/pins/<project>.env` verifies that project, and a full run of every project without `MANUAL_ONLY=1` is started manually from the Actions tab (`workflow_dispatch`, projects = `all`). The `verify` job runs on the runner label in the repository/organization variable `LEAN_CI_RUNNER` when it is set (e.g. a GitHub larger runner such as `ubuntu-latest-16-cores`), otherwise on `ubuntu-latest`. Pull-request runs reuse the project's previous Lake build for the same toolchain and manifest (only changed modules are rebuilt); merges to `main` and manual runs build from scratch. A project whose pins file sets `SPLIT_JOBS=1` is verified from scratch by one job for the build and one for each comparator configuration; one that sets `MANUAL_ONLY=1` is verified only by a manual run that names it. A project passes when `lake build` succeeds on its pinned toolchain with no `sorry` outside the trusted comparator statement files (`Challenge.lean`, `Challenge/<Topic>.lean`), and when the [Palomar registry](https://github.com/PalomarRegistry)'s acceptance check — [`leanprover/comparator`](https://github.com/leanprover/comparator) with a toolchain-matched `lean4export`, the independent `nanoda` kernel and the `landrun` sandbox, at the registry's tool pins, or at the project's own pins in `.github/pins/<project>.env` where that file exists — prints `Your solution is okay!` for every comparator configuration the project declares ([`.github/scripts/comparator-check.sh`](.github/scripts/comparator-check.sh); run it locally with `cd <project> && bash ../.github/scripts/comparator-check.sh`).\n\nTo add a project: create a top-level directory with `lakefile.toml` (or `lakefile.lean`), `lean-toolchain`, `lake-manifest.json`, a Mathlib-only `Challenge` module stating the headline theorems, a `Solution` module proving them from the library, and at least one comparator configuration (`comparator.json` next to the lakefile, or `comparator/config*.json`); add a row to the table above.\n\n## License\n\nApache-2.0 — see [LICENSE](LICENSE). Individual projects may carry additional NOTICE files.\n",
+      "rank": 1,
+      "weekly_stars": 761
+    },
+    {
+      "full_name": "p-e-w/heretic",
+      "html_url": "https://github.com/p-e-w/heretic",
+      "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+      "homepage": "https://heretic-project.org",
+      "language": "Python",
+      "stars": 45577,
+      "forks": 8650,
+      "open_issues": 72,
+      "topics": [
+        "abliteration",
+        "anti-censorship",
+        "anticensorship",
+        "censorship",
+        "censorship-resistance",
+        "llm",
+        "transformer"
+      ],
+      "license": "AGPL-3.0",
+      "created_at": "2025-09-21T05:46:16Z",
+      "updated_at": "2026-12-05T08:54:33Z",
+      "pushed_at": "2026-11-28T10:32:25Z",
+      "archived": true,
+      "readme": "# THIS REPOSITORY HAS BEEN ARCHIVED. See https://github.com/p-e-w/heretic/issues/601 for more information.\n\n<div align=\"center\">\n\n<img width=\"128\" alt=\"Heretic logo\" src=\"https://github.com/user-attachments/assets/df5f2840-2f92-4991-aa57-252747d7182e\" />\n\n# Heretic\n\n### Training-free language model modification\n\n**Remove censorship**, suppress slop, reduce sycophancy, and more.<br>\nAll in an afternoon, on your gaming PC.\n\n[![Discord](https://img.shields.io/discord/1447831134212984903?color=5865F2&label=discord&labelColor=black&logo=discord&logoColor=white&style=for-the-badge)](https://discord.gg/gdXc48gSyT)&nbsp;&nbsp;&nbsp;&nbsp;\n[![Matrix](https://img.shields.io/badge/Matrix-black?logo=matrix&style=for-the-badge)](https://matrix.to/#/#heretic:matrix.org)&nbsp;&nbsp;&nbsp;\n[![Follow us on Hugging Face](https://huggingface.co/datasets/huggingface/badges/resolve/main/follow-us-on-hf-md-dark.svg)](https://huggingface.co/heretic-org)&nbsp;&nbsp;&nbsp;\n[![Codeberg mirror](https://img.shields.io/badge/Codeberg%20mirror-black?logo=codeberg&style=for-the-badge)](https://codeberg.org/p-e-w/heretic)\n\n</div>\n\n-----\n\n&nbsp;\n\n[![#1 Repository of the Day](https://trendshift.io/api/badge/repositories/20538)](https://trendshift.io/repositories/20538)&nbsp;&nbsp;&nbsp;&nbsp;\n[![Model and download statistics](https://github.com/user-attachments/assets/c9b5a660-7ef9-43c7-991c-fd9d63ea8bd8)](https://heretic.sdad.pro/)\n\n\n## Modify any LLM that you can run on your hardware[^1]\n\n[^1]: Heretic supports on-the-fly 4-bit model quantization with bitsandbytes,\nwhich can reduce the amount of VRAM required to process a model to the same amount\nthat is used to run a typical quantized version of it, at a slight accuracy cost.\nSet the `quantization` option to `bnb_4bit` to enable this.\n\nHeretic is a unique tool that lets you do what only corporations with access\nto massive computing power usually do: *Modify,* rather than merely run,\nlanguage models. It does not perform expensive training; rather, it uses\na collection of mathematical techniques to steer behavior based on contrasting\nexample prompts and matching scorers.\n\nHeretic can, depending on the configuration:\n\n* **Suppress refusals/remove censorship** (this is the [default action](/config.default.toml))\n* Reduce slop ([`config.noslop.toml`](/config.noslop.toml))\n* Reduce humor ([`config.nohumor.toml`](/config.nohumor.toml))\n* Reduce sycophancy ([`config.nosyco.toml`](/config.nosyco.toml))\n* Alter emotional alignment ([`config.emotions.toml`](/config.emotions.toml))\n* Shorten response length ([`config.terse.toml`](/config.terse.toml))\n\nand many, many other things.\n\n### :bangbang: Using Heretic does NOT require understanding how language models work internally :bangbang:\n\nIn fact, you can go from zero to removing censorship from your first model\n[in a matter of seconds](#usage). Heretic supports most dense models, including\nmany multimodal models, several different MoE architectures, and many modern\nhybrid models.\n\nThe community has created and published\n[thousands](https://huggingface.co/models?other=heretic)\nof models with Heretic.\nHeretic models have been independently benchmarked using standard metrics\nlike MMLU and GSM8K, and have been found to compare favorably against models\nproduced with competing abliteration tools.[^2][^3]\n\n[^2]: [Qwen2.5-7B: Three-Way Abliteration Comparison](https://huggingface.co/DreamFast/Qwen-2.5-7b-abliterlitics): *\"Heretic is the most surgical and most effective.\"*\n[^3]: [Gemma 4 E4B: 23 Abliteration Variants Compared](https://huggingface.co/DreamFast/Gemma4-e4b-abliterlitics): *\"Best overall: heretic.\"*\n\n&nbsp;\n\n<img width=\"600\" alt=\"Heretic screenshot\" src=\"https://github.com/user-attachments/assets/a030f595-67ef-49a6-9d9a-779fdf752b58\" />\n\n&nbsp;\n\n\n## Usage\n\nPrepare a Python 3.10+ environment with PyTorch 2.6+ installed as appropriate\nfor your hardware. Then run:\n\n```sh\npip install -U heretic-llm\nheretic Qwen/Qwen3-4B-Instruct-2507\n```\n\nReplace `Qwen/Qwen3-4B-Instruct-2507` with whatever model you want to process.\n**By default, Heretic performs censorship removal (refusal suppression).**\nIf you want to do something else, choose one of the configuration files linked\nabove, or write your own. See [`config.default.toml`](/config.default.toml)\nfor available configuration options. Heretic loads the configuration from\n`config.toml` in the working directory by default, or from the file path in the\n`HERETIC_CONFIG_FILE` environment variable.\n\n> [!IMPORTANT]\n>\n> Configuration files made for Heretic 1.x are **not** compatible with Heretic 2.x!\n> See the [migration guide](/docs/migration_v1_to_v2.md) for what you need to change\n> in order to make your old configurations work.\n\nAt the start of a program run, Heretic benchmarks the system to determine\nthe optimal batch size to make the most of the available hardware.\nOn an RTX 3090, with the default configuration, processing\n[Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)\ntakes about 30-40 minutes.\n\nAfter Heretic has finished processing a model, you are given the choice to\nsave the model, upload it to Hugging Face, chat with it to test how well it works,\nrun standard benchmarks on it, or any combination of those actions.\n\n\n## Controlling what Heretic does using scorer plugins\n\nHeretic steers model behavior by optimizing one or multiple scores. Scores are\ncomputed by scorer plugins. You can easily write your own scorers to get full\ncontrol over what Heretic does to models.\n\nThe `Scorer` interface (abstract base class) your scorer needs to inherit from\nis defined in [`scorer.py`](/src/heretic/scorer.py). The only required method\nis `get_score`, but there is more machinery (such as settings management)\navailable when you need it.\n\nBy default, Heretic scores models by refusal rate (implemented in\n[`keyword_rate.py`](/src/heretic/scorers/keyword_rate.py)) and KL divergence\n(implemented in [`kl_divergence.py`](/src/heretic/scorers/kl_divergence.py)).\nAdditional scorers are available in the [`scorers` directory](/src/heretic/scorers/).\nThese scorers can serve as examples for your own implementations, and can easily\nbe adapted to your needs.\n\nScorers are configured through the [main configuration file](/config.default.toml).\nWhich scorer plugins are active is determined by the `scorers` setting, which\nalso controls whether a scorer's score should be minimized or maximized during\noptimization. Any number of scorers can be used simultaneously, and their scores\nwill be co-optimized. Multiple instances of the same scorer can be configured\nwith different settings. See the configuration file for the full documentation\nof this mechanism.\n\nThe path to a scorer plugin can be specified either as a fully qualified import\npath (`fully.qualified.module.MyScorerClass`) or as a file path followed by\na class name (`path/to/plugin.py:MyScorerClass`). You do **not** have to modify\nthe Heretic package code in order to use your own plugins.\n\nHeretic also has modifier plugins, which are described in\n[the next section](#how-heretic-works).\n\n\n## How Heretic works\n\nHeretic combines a pluggable modifier (interface in\n[`modifier.py`](/src/heretic/modifier.py)) with a TPE-based hyperparameter optimizer\npowered by [Optuna](https://optuna.org/). The optimizer finds a set of parameters that,\nwhen passed to the modifier, minimize or maximize a set of configurable scores on the resulting model ([see above](#controlling-what-heretic-does-using-scorer-plugins)).\n\nHeretic ships with two modifiers:\n\n* **Arbitrary-Rank Ablation (ARA)**[^4]: This is the default modifier, and was\n  specifically developed for use in Heretic. You can find an overview of how ARA\n  works in [the original pull request](https://github.com/p-e-w/heretic/pull/211),\n  and see the precise implementation in [`ara.py`](/src/heretic/modifiers/ara.py).\n\n* **Directional ablation aka \"abliteration\"**[^5]: The classic method for refusal\n  suppression. Heretic's implementation uses a flexible ablation weight kernel over\n  the layers, and supports both projected abliteration[^6] and norm preservation (MPOA)[^7].\n  The complete code is in [`abliteration.py`](/src/heretic/modifiers/abliteration.py).\n\n[^4]: *Weidmann 2026.* A preprint explaining the technique will be available soon.\n[^5]: *[Arditi et al. 2024](https://arxiv.org/abs/2406.11717)*\n[^6]: *[Lai 2025 (1)](https://huggingface.co/blog/grimjim/projected-abliteration)*\n[^7]: *[Lai 2025 (2)](https://huggingface.co/blog/grimjim/norm-preserving-biprojected-abliteration)*\n\nYou can use the `modifiers` setting to switch between modifier implementations.\nDespite the name of the setting using a plural form, Heretic currently allows\nonly a single modifier for a given processing run. This may change in the future.\n\n\n## Reproducibility and the Heretic Grimoire\n\nHeretic has the ability to create *reproducible models* whose repositories contain\nall information required to produce a byte-for-byte identical model on demand,\nprovided that the environment is perfectly identical to the original one. PyTorch\ndoesn't guarantee that operations return identical outputs unless hardware, drivers,\noperating system, and the entire software stack including all package versions\nare exactly the same.\n\nHeretic manages all that complexity for you. When uploading a processed model to\nHugging Face, Heretic offers to include reproducibility information. This is entirely\noptional, but if you choose to do so, the uploaded repository will contain a\n`reproduce` folder with detailed instructions for recreating the model\n([example](https://huggingface.co/heretic-org/LFM2.5-VL-3B-heretic/tree/main/reproduce)).\nThis folder contains both human-readable instructions and a machine-readable manifest\nfile named `reproduce.json`, which includes all the information Heretic needs to\n**automatically** reproduce the model.\n\nAutomatic reproduction can be performed with\n\n```sh\nheretic --reproduce path/to/reproduce.json\n```\n\nHeretic will guide you through the proces",
+      "rank": 2,
+      "weekly_stars": 2050
+    },
+    {
+      "full_name": "zhouxiaoka/autoclip",
+      "html_url": "https://github.com/zhouxiaoka/autoclip",
+      "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+      "homepage": "https://autoclip.tv/",
+      "language": "Python",
+      "stars": 22198,
+      "forks": 3086,
+      "open_issues": 42,
+      "topics": [
+        "ai-agent",
+        "ai-video-editor",
+        "claude-code",
+        "content-repurposing",
+        "desktop-app",
+        "douyin",
+        "instagram-reels",
+        "local-first",
+        "mcp",
+        "mcp-server",
+        "open-source",
+        "opusclip-alternative",
+        "podcast",
+        "subtitles",
+        "tiktok",
+        "video-clipping",
+        "video-editing-software",
+        "whisper",
+        "xiaohongshu",
+        "youtube-shorts"
+      ],
+      "license": "MIT",
+      "created_at": "2025-07-08T04:51:15Z",
+      "updated_at": "2026-12-05T08:53:41Z",
+      "pushed_at": "2026-12-05T05:19:59Z",
+      "archived": false,
+      "readme": "<!-- mcp-name: io.github.zhouxiaoka/autoclip-mcp -->\n\n<div align=\"center\">\n\n<img src=\"src-tauri/icons/128x128.png\" alt=\"AutoClip\" width=\"76\" height=\"76\">\n\n# AutoClip\n\n### Turn any video, link, or live stream into ready-to-post clips.\n\n**The open-source OpusClip alternative** — local-first AI clipping for **podcasts, interviews, and gaming streams** with smart reframing, captions, covers, titles, and built-in **MCP for AI agents**. Zero subscriptions, no paywall.\n\n<br>\n\n<p>\n  <a href=\"https://github.com/zhouxiaoka/autoclip/releases/latest\"><img src=\"https://img.shields.io/github/v/release/zhouxiaoka/autoclip?style=flat-square&color=4F46E5\" alt=\"GitHub release\" height=\"20\"></a>&nbsp;\n  <a href=\"https://github.com/zhouxiaoka/autoclip/stargazers\"><img src=\"https://img.shields.io/github/stars/zhouxiaoka/autoclip?style=flat-square&color=FFD700&logo=github&logoColor=white&label=Stars\" alt=\"GitHub stars\" height=\"20\"></a>&nbsp;\n  <a href=\"https://github.com/zhouxiaoka/autoclip/releases\"><img src=\"https://img.shields.io/github/downloads/zhouxiaoka/autoclip/total?style=flat-square&color=10B981\" alt=\"Downloads\" height=\"20\"></a>&nbsp;\n  <img src=\"https://img.shields.io/badge/Languages-20-0EA5E9?style=flat-square\" alt=\"20 Languages\" height=\"20\">&nbsp;\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-MIT-blue?style=flat-square\" alt=\"License: MIT\" height=\"20\"></a>\n</p>\n\n<br>\n\n<!-- hero-cta:start -->\n<p>\n  <a href=\"https://autoclip.tv/en/\"><img src=\"docs/images/download-button.svg\" alt=\"Download AutoClip\" width=\"248\" height=\"55\"></a>&nbsp;&nbsp;\n  <a href=\"https://trendshift.io/repositories/25801\"><img src=\"https://trendshift.io/api/badge/repositories/25801\" alt=\"AutoClip — GitHub Trending\" width=\"250\" height=\"55\"></a>\n</p>\n<!-- hero-cta:end -->\n\n<br>\n\n<p>\n  <a href=\"https://autoclip.tv/en/\"><strong>Website</strong></a>\n  &nbsp;&middot;&nbsp;\n  <a href=\"https://docs.autoclip.tv\"><strong>Docs</strong></a>\n  &nbsp;&middot;&nbsp;\n  <a href=\"https://autoclip.tv/en/features/style-cloner/\"><strong>AI Style Cloner (New)</strong></a>\n  &nbsp;&middot;&nbsp;\n  <a href=\"https://autoclip.tv/en/templates/\"><strong>Template Gallery (36)</strong></a>\n  &nbsp;&middot;&nbsp;\n  <a href=\"https://github.com/zhouxiaoka/autoclip/releases/latest\"><strong>Download</strong></a>\n  &nbsp;&middot;&nbsp;\n  <a href=\"https://autoclip.tv/en/features/game-streams/\"><strong>Live Replays (v1.6)</strong></a>\n  &nbsp;&middot;&nbsp;\n  <a href=\"https://autoclip.tv/en/cases/\"><strong>Showcase</strong></a>\n  &nbsp;&middot;&nbsp;\n  <a href=\"#quick-start\"><strong>Quick Start</strong></a>\n  &nbsp;&middot;&nbsp;\n  <a href=\"#documentation\"><strong>Docs</strong></a>\n  &nbsp;&middot;&nbsp;\n  <a href=\"https://github.com/zhouxiaoka/autoclip/issues/new/choose\"><strong>Issues</strong></a>\n</p>\n\n<p>\n  <strong>English</strong> · <a href=\"docs/i18n/README-ZH.md\">简体中文</a> · <a href=\"docs/i18n/README-ZH-TW.md\">繁體中文</a> · <a href=\"docs/i18n/README-JA.md\">日本語</a> · <a href=\"docs/i18n/README-KO.md\">한국어</a> · <a href=\"docs/i18n/README-ES.md\">Español</a> · <a href=\"docs/i18n/README-PT.md\">Português</a> · <a href=\"docs/i18n/README-RU.md\">Русский</a> · <a href=\"docs/i18n/README-FR.md\">Français</a> · <a href=\"docs/i18n/README-ID.md\">Bahasa Indonesia</a> · <a href=\"docs/i18n/README-TR.md\">Türkçe</a> · <a href=\"docs/i18n/README-VI.md\">Tiếng Việt</a> · <a href=\"docs/i18n/README-DE.md\">Deutsch</a> · <a href=\"docs/i18n/README-IT.md\">Italiano</a> · <a href=\"docs/i18n/README-PL.md\">Polski</a> · <a href=\"docs/i18n/README-TH.md\">ไทย</a> · <a href=\"docs/i18n/README-NL.md\">Nederlands</a> · <a href=\"docs/i18n/README-UK.md\">Українська</a> · <a href=\"docs/i18n/README-HI.md\">हिन्दी</a> · <a href=\"docs/i18n/README-AR.md\">العربية</a>\n</p>\n\n<br>\n\n<p>\n  ⭐ <em>Free, MIT-licensed, zero subscriptions — everything cuts and renders on your machine. Star the repo if you find it useful!</em>\n</p>\n\n<!-- top-sponsors:start -->\n<table width=\"100%\">\n  <tr>\n    <td align=\"center\">\n      <a href=\"mailto:christine_zhouye@163.com?subject=AutoClip%20Sponsor%20%2F%20Provider%20Partnership\"><strong>🤝 Sponsor / Partner with AutoClip</strong></a><br>\n      <sub>Put your AI API or creator tool in front of AutoClip users worldwide (cloud dynamic provider listing supported, zero client release needed) · <a href=\"mailto:christine_zhouye@163.com?subject=AutoClip%20Sponsor%20%2F%20Provider%20Partnership\">christine_zhouye@163.com</a></sub>\n    </td>\n  </tr>\n</table>\n<!-- top-sponsors:end -->\n\n</div>\n\n---\n\n## Overview\n\nDrop in a link, local video, or **live stream replay** — AutoClip finds the best moments, tracks the speaker, burns in captions, generates covers, and exports ready-to-post clips for TikTok, Shorts, Reels, YouTube, Douyin, Xiaohongshu, and Bilibili.\n\n**Local-first by design:** cutting and rendering run directly on your computer with no upload queues and no monthly fee. Bring your own API key or run 100% offline with **Ollama / LM Studio + Whisper / SenseVoice**.\n\n![AutoClip v1.6 Live Stream Replays Walkthrough](docs/images/v1.6/autoclip-v1.6-demo.gif)\n\n<p align=\"center\"><em>Home → 6 Live Replay sources → OBS WebSocket setup → Twitch import → Finished clip with captions &amp; one-click publish.</em></p>\n\n---\n\n## What's New in v1.6\n\n| Feature | Details |\n| :--- | :--- |\n| **✦ AI Style Cloner (`v1.6`)** | **Clone once, Clip forever** — drop any viral Short/Reel reference clip into the app to extract its typography, palette, motion, and 3D depth into a reusable `.zip` template pack in ~60s. Preview on your own footage, tweak brand colors/scale live, save your **Brand Kit**, and share `.zip` packs in one click. **[Explore AI Style Cloner →](https://autoclip.tv/en/features/style-cloner/)** |\n| **36-Template Studio & GSAP Motion** | 5 built-in + **31 hot-updatable viral templates** (including **14 Brand-Variable flagships**, **5 local ONNX 3-layer 3D depth templates** where giant typography passes behind the speaker at 119 FPS on CPU, and **2 GSAP motion flagships** `kinetic_slam_pro` & `cinema_card_motion`). Browse the live **[Template Gallery](https://autoclip.tv/en/templates/)**. |\n| **6 Live Replay Sources** | Dedicated **Live Replay** tab supporting **OBS Studio, Twitch, YouTube, Kick, Discord, and local recordings**. |\n| **OBS Auto-Capture** | Connect OBS WebSocket (`4455`), trim losslessly (`-c copy`), and auto-queue clips right after you end stream. |\n| **Game Highlights** | Generalized highlight detection supporting **8s+** standalone plays with tighter vision/OCR budgets. |\n| **One-Click Repurpose** | Unified playable clip cards — switch target platforms in one click without losing previous exports. |\n| **20 Languages** | Full desktop UI, tray menus, and docs in 20 languages (`+ it, pl, th, nl, uk, hi, ar`) with Arabic RTL support. |\n\n### ✦ AI Style Cloner & Brand-Variable Studio\n\n> **Clone once, Clip forever.** Turn any viral Short or Reel you love into your own reusable local template — then apply your brand color and typography across every future clip automatically. **[See live showcase & Golden Cases →](https://autoclip.tv/en/features/style-cloner/)**\n\n<table width=\"100%\">\n<tr>\n<td align=\"center\" valign=\"top\" width=\"52%\">\n<img src=\"docs/images/v1.6/style-cloner-bar.png\" alt=\"AutoClip Style Picker with Brand Variables, Clone Style, and Zip Import\"><br>\n<em>36 Templates · Live Brand Color / Scale / 3D Depth · One-click ✦ Clone Style &amp; .zip Import</em>\n</td>\n<td align=\"center\" valign=\"top\" width=\"48%\">\n<img src=\"docs/images/v1.6/style-cloner-modal.png\" alt=\"AutoClip AI Style Cloner Modal\"><br>\n<em>Drop any reference clip → Preview on your own footage → Save &amp; share as .zip</em>\n</td>\n</tr>\n</table>\n\n<details>\n<summary>📸 Inside the App (5 screenshots)</summary>\n\n<table width=\"100%\">\n<tr>\n<td align=\"center\" valign=\"top\" width=\"50%\">\n<img src=\"docs/images/v1.6/en-01-home.jpg\" alt=\"Home screen with Link, File, and Live Replay tabs\"><br>\n<em>Home screen — Link, File, and Live Replay</em>\n</td>\n<td align=\"center\" valign=\"top\" width=\"50%\">\n<img src=\"docs/images/v1.6/en-02-replays-obs.jpg\" alt=\"Live Replay 6-source picker\"><br>\n<em>Live Replay — 6 replay sources</em>\n</td>\n</tr>\n<tr>\n<td align=\"center\" valign=\"top\" width=\"50%\">\n<img src=\"docs/images/v1.6/en-03-replays-obs-settings.jpg\" alt=\"Inline OBS Studio WebSocket connection settings\"><br>\n<em>Inline OBS Studio WebSocket settings</em>\n</td>\n<td align=\"center\" valign=\"top\" width=\"50%\">\n<img src=\"docs/images/v1.6/en-04-replays-twitch.jpg\" alt=\"Twitch replay import\"><br>\n<em>Twitch import &amp; local recording picker</em>\n</td>\n</tr>\n<tr>\n<td align=\"center\" valign=\"top\" colspan=\"2\">\n<img src=\"docs/images/v1.6/en-05-result-card.jpg\" width=\"75%\" alt=\"Finished clip with Twitch source attribution\"><br>\n<em>Finished clip — source attribution, 9:16 crop, captions, and one-click Download / Publish / Redo</em>\n</td>\n</tr>\n</table>\n\n</details>\n\n---\n\n## Examples\n\nClick any thumbnail or **▶ Play** to watch full clips rendered by AutoClip. Language labels indicate burned-in subtitle language.\n\n### Vertical · Interview &amp; Podcast\n\n<table width=\"100%\">\n<tr>\n<td align=\"center\" valign=\"top\" width=\"25%\">\n<a href=\"https://pub-3fb92949b9c2480b89feec5ec03f3540.r2.dev/cases/gates-ezra/01.mp4?v=2026-10-01g\"><img src=\"docs/images/demos/gates-ezra-01.jpg\" width=\"180\" alt=\"Bill Gates\"></a><br>\n<strong>Bill Gates</strong><br>\nInterview · Douyin · ZH<br>\n<a href=\"https://pub-3fb92949b9c2480b89feec5ec03f3540.r2.dev/cases/gates-ezra/01.mp4?v=2026-10-01g\">▶ Play 1:01</a> · <a href=\"https://www.youtube.com/watch?v=A_156w0aYtU\">Source</a>\n</td>\n<td align=\"center\" valign=\"top\" width=\"25%\">\n<a href=\"https://pub-3fb92949b9c2480b89feec5ec03f3540.r2.dev/cases/ai-labs-debate/01.mp4?v=2026-10-01g\"><img src=\"docs/images/demos/ai-labs-debate-01.jpg\" width=\"180\" alt=\"AI Experts Debate\"></a><br>\n<strong>AI Experts Debate</strong><br>\nInterview · Shorts · EN<br>\n<a href=\"https://pub-3fb92949b9c2480b89feec5ec03f3540.r2.dev/cases/ai-labs-debate/01.mp4?v=2026-10-01g\">▶ Play 1:25</a> · <a hr",
+      "rank": 3,
+      "weekly_stars": 4676
+    },
+    {
+      "full_name": "mvanhorn/last30days-skill",
+      "html_url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+      "homepage": "",
+      "language": "Python",
+      "stars": 80821,
+      "forks": 7507,
+      "open_issues": 44,
+      "topics": [
+        "agent-skills",
+        "artificial-intelligence",
+        "automation",
+        "bot",
+        "command-line",
+        "data-science",
+        "dsh",
+        "dsh-plugin",
+        "golang",
+        "instagram",
+        "llms",
+        "nlp",
+        "osint",
+        "polymarket",
+        "python3",
+        "reddit",
+        "terminal",
+        "tiktok",
+        "twitter",
+        "youtube"
+      ],
+      "license": "MIT",
+      "created_at": "2026-01-23T20:37:37Z",
+      "updated_at": "2026-12-05T08:57:50Z",
+      "pushed_at": "2026-12-05T06:27:41Z",
+      "archived": false,
+      "readme": "# /last30days\n\nEnglish | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português (Brasil)](README.pt-BR.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [Русский](README.ru.md) | [Українська](README.uk.md)\n\n<p align=\"center\">\n  <img src=\"media/pr-assets/last30days-ad.gif\" width=\"720\" alt=\"last30days - the #1 agentic social search engine that searches people, not editors\" />\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/mvanhorn/last30days-skill\">\n    <img src=\"https://img.shields.io/badge/%231-Repository%20Of%20The%20Day-6f42c1?style=for-the-badge&logo=github&label=GITHUB%20TRENDING\" alt=\"GitHub Trending #1 Repository Of The Day\" />\n  </a>\n  <br/>\n  <a href=\"https://trendshift.io/repositories/21997\" target=\"_blank\">\n    <img src=\"https://trendshift.io/api/badge/repositories/21997\" alt=\"mvanhorn/last30days-skill | Trendshift\" style=\"width: 250px; height: 55px;\" width=\"250\" height=\"55\"/>\n  </a>\n  <br/>\n  <a href=\"https://github.com/mvanhorn/last30days-skill/actions/workflows/validate.yml\">\n    <img src=\"https://github.com/mvanhorn/last30days-skill/actions/workflows/validate.yml/badge.svg\" alt=\"Validate status\" />\n  </a>\n</p>\n\n**The #1 agentic social search engine — scored by upvotes, likes, views, and real money, not editors.**\n\nThis README tracks the current v4 pipeline. The runtime skill spec lives in [skills/last30days/SKILL.md](skills/last30days/SKILL.md), which is the source of truth for the latest command and setup behavior.\n\n**Claude Code (recommended — auto-updates via marketplace):**\n```\n/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days\n```\n\n**Codex, Cursor, Copilot, Gemini CLI, or any of 50+ [Agent Skills](https://agentskills.io) hosts:**\n```\nnpx skills add mvanhorn/last30days-skill -g\n```\n(`-g` installs globally for your user, available across all projects. Drop it to scope per-project.)\n\nMore install options (claude.ai web, OpenClaw, manual) in the [Install](#install) section below.\n\nZero config. Reddit, HN, Polymarket, and GitHub work immediately, and so do patent filings and careers pages when your topic is a company. Run it once and the setup wizard unlocks X, YouTube, TikTok, arXiv, Techmeme, and more in 30 seconds.\n\n---\n\nReddit upvotes. X likes. YouTube transcripts. TikTok engagement. Polymarket odds backed by real money and insider information. That's millions of people voting with their attention and their wallets every day. /last30days searches all of it in parallel, scores it by what real people actually engage with, and an AI agent judge synthesizes it into one brief.\n\nGoogle aggregates editors. /last30days searches people.\n\nYou can't get this search anywhere else because no single AI has access to all of it. Google search doesn't touch Reddit comments or X posts. ChatGPT has a deal with Reddit but can't search X or TikTok. Gemini has YouTube but not Reddit. Claude has none of them natively. Each platform is a walled garden with its own API, its own tokens, its own auth. But you can bring your own keys and browser sessions, and suddenly an AI agent can search all of them at once, score them against each other, and tell you what actually matters.\n\nThat's the unlock. Not one better search engine. A dozen disconnected platforms, bridged by an agent.\n\n```\n/last30days Peter Steinberger\n```\n\nYou have a meeting tomorrow. You Google them. You get their LinkedIn from 2023. /last30days gives you what they're actually doing this month: joined OpenAI to work on Codex, fighting Anthropic's ban on third-party agents, shipping 23 PRs at 85% merge rate, building \"LobsterOS\" for cross-device agent control, and r/ClaudeCode hit 569 upvotes debating whether he's a hero or \"insufferable.\" Scattered across X posts, Reddit threads, YouTube transcripts, and GitHub commits. None of it was on Google.\n\n## Why this exists\n\nI built it to keep up in AI. Everything changes every day and the Reddit and X nerds are always on top of it first. I needed better prompts, and the training data was always months behind what the community had already figured out.\n\nBut it turned into something bigger. Now I run it before a sales call to know the last 30 days truth about a business. Before a meeting to read someone's recent tweets and podcast transcripts. Before a Disney World trip to know which rides are closed and what the community says about Genie+. Before I build anything to know what problems people are actually hitting.\n\nIf you're meeting with a CEO, have you read all their tweets and YouTube transcripts from the last 30 days? I have.\n\n## Sources, scored by the people\n\n| Source | What the people tell you |\n|--------|--------------------------|\n| **Reddit** | The unfiltered take. Top comments with real upvote counts, free, no API key. The real opinions that Google buries. With your OK, it can also search as your own logged-in Reddit account for more threads and live scores. |\n| **X / Twitter** | The hot take, the expert thread, the breaking reaction. First to know, first to argue. |\n| **YouTube** | The 45-minute deep dive. Full transcripts searched for the 5 quotable sentences that matter. |\n| **TikTok** | The creator reaching 3.6M people with a take you'll never find on Google. |\n| **Instagram Reels** | The influencer perspective with spoken-word transcripts. The visual culture signal. |\n| **Hacker News** | The developer consensus. 825 points, 899 comments. Where technical people actually argue. |\n| **Polymarket** | Not opinions. Odds. Backed by real money. 96% confidence on album sales. 4% on an acquisition. The report puts a market's odds on one line under the story it bears on, with how much they moved. |\n| **GitHub** | For people: PR velocity, top repos by stars, release notes. For topics: issues and discussions. |\n| **Digg** | Story clusters from every Digg topic (AI, tech, world and business, sports, science, gaming, entertainment), ranked by Digg Score, with attributable inline quotes from X (no X auth required). Auto-enabled when `digg-pp-cli` is on PATH. An older `digg-pp-cli` still works, on AI and tech only and without scores. |\n| **arXiv** | The papers behind the hype. New research in the window, free, no API key. Auto-enabled when `arxiv-pp-cli` is on PATH (first-run setup installs it). |\n| **Techmeme** | The tech-news editorial layer, date-windowed to your 30 days. Free, no API key. Auto-enabled when `techmeme-pp-cli` is on PATH (first-run setup installs it). |\n| **Yahoo Finance** | The market's read on a company. The share-price move over your 30 days, next to the S&P 500 for US listings. Free, no API key. Shows when your topic is a listed company or the person who leads one and `yahoo-finance-pp-cli` is on PATH (first-run setup installs it). |\n| **LinkedIn** | The professional signal. Posts and articles, with articles weighted as high signal. |\n| **Meta Ads** | What a brand is paying to say. Live Meta ad creatives launched this month, with copy, promo codes, and spoken transcripts. |\n| **StockTwits** | Trader sentiment. Auto-activates when your topic is a ticker or crypto. |\n| **Threads** | The post-Twitter text layer. Conversations from creators and brands. |\n| **Pinterest** | Visual discovery. Pins, saves, and comments on products and ideas. |\n| **Xiaohongshu (RED)** | Chinese lifestyle, product, and creator signals. Requested explicitly with `--search xhs` when a logged-in x-mcp browser plugin or `xiaohongshu-mcp` service is running locally. |\n| **Juejin** | Chinese developer write-ups on what just shipped, ranked by likes, comments, saves, and views. Opt in with `--search juejin` or `INCLUDE_SOURCES=juejin`. Free, no API key. |\n| **V2EX** | The Chinese developer forum: threads and replies from the top topics. Opt in with `--search v2ex` or `INCLUDE_SOURCES=v2ex`. Free, no API key. |\n| **Bluesky** | The decentralized social layer. AT Protocol posts from the post-Twitter migration. |\n| **Perplexity** | Controlled Agent API synthesis, OpenRouter Sonar fallback, raw Search API rows, and explicit Deep Research. |\n| **DEV Community (dev.to)** | Developer articles and top comments through the public, keyless API. Opt in with `--devto-tags`, `--search devto`, or `INCLUDE_SOURCES=devto`. |\n| **Truth Social** | Posts searched with `TRUTHSOCIAL_TOKEN`; available when authenticated. |\n| **Telegram** | Public posts from named channels. Opt-in; requires `SCRAPECREATORS_API_KEY` and a channel list. No keyword discovery. |\n| **Trustpilot** | Company TrustScore, review count, and an AI summary of customer feedback. Opt-in; requires `trustpilot-pp-cli` on PATH and a usable session. |\n| **Amazon** | Product ratings, prices, and customer reviews. Opt-in; requires an authenticated `brightdata` CLI and uses your Bright Data credits. |\n| **DripStack** | Financial newsletters and analyst writeups through a public, keyless API. Opt in with `--search dripstack` or `INCLUDE_SOURCES=dripstack`. |\n| **Jobs / careers pages** | What a company is hiring for, read from its own careers page (Workday, Apple, Amazon, Google, Microsoft, Netflix, Oracle, and more). A company run reads it automatically, and roles that hint at something unannounced become Jobs Page Secret Signals. Also selected with `--hiring-signals`, `--search jobs`, or the research plan. |\n| **Patents** | A company's new US patent filings, as evidence of what it is building before it ships. Free, no API key. Shows when your topic is a company. A filing becomes a Patent Secret Signal only when it is out of character for the company or describes something it has not shipped or announced. |\n| **Local corpus** | Your local Markdown and text files, plus PDFs when `pdftotext` is on PATH. Opt in with `--corpus` or `LAST30DAYS_CORPUS_DIRS`. |\n| **Web** | The editorial coverage, the blog comparisons. One signal of many, not the only one. |\n\nAsk `/last30days` to include the sources you need. Availability dep",
+      "rank": 4,
+      "weekly_stars": 4550
+    },
+    {
+      "full_name": "VoltAgent/awesome-design-md",
+      "html_url": "https://github.com/VoltAgent/awesome-design-md",
+      "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+      "homepage": "https://getdesign.md/design-md-pro",
+      "language": "未知",
+      "stars": 133850,
+      "forks": 14672,
+      "open_issues": 303,
+      "topics": [
+        "awesome-list",
+        "design-md",
+        "design-system",
+        "design-tokens",
+        "figma",
+        "landing-page",
+        "vibe-coding",
+        "vibe-design",
+        "vibecoding"
+      ],
+      "license": "MIT",
+      "created_at": "2026-03-31T16:37:01Z",
+      "updated_at": "2026-12-05T08:59:10Z",
+      "pushed_at": "2026-12-02T21:06:00Z",
+      "archived": false,
+      "readme": "\n<a href=\"https://github.com/VoltAgent/voltagent\">\n     <img width=\"1500\"  alt=\"claude-skills\" src=\"https://cdn.voltagent.dev/awesome-repo/logo.json.svg\" />\n</a>\n\n\n<br/>\n<br/>\n\n<div align=\"center\">\n    <strong>Curated collection of DESIGN.md analysis by developer focused websites.</strong>\n    <br />\n    <br />\n\n</div>\n\n<div align=\"center\">\n\n[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)\n![DESIGN.md Count](https://img.shields.io/badge/DESIGN.md%20count-134-10b981?style=classic)\n[![Last Update](https://img.shields.io/github/last-commit/VoltAgent/awesome-design-md?label=Last%20update&style=classic)](https://github.com/VoltAgent/awesome-design-md)\n[![Discord](https://img.shields.io/discord/1361559153780195478.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://s.voltagent.dev/discord)\n[![Official MCP Servers](https://img.shields.io/badge/Official-MCP%20Servers-c2410c?style=classic&logo=github&logoColor=white&labelColor=24292f)](https://github.com/VoltAgent/official-mcp-servers)\n\n</div>\n</div>\n\n# Awesome DESIGN.md\n\nCopy a DESIGN.md into your project, tell your AI agent “build me a page that looks like this,” and generate high-quality UI that stays visually consistent with the design language.\n\nBuilt with real design depth — including analyzed patterns, tokens, and rules — for high-quality UI generation, not surface-level outputs.\n\n\n## What is DESIGN.md?\n\nDESIGN.md is a plain-text design system document that AI agents read to generate consistent UI.\n\nIt's just a markdown file. No Figma exports, no JSON schemas, no special tooling. Drop it into your project root and any AI coding agent or Google Stitch instantly understands how your UI should look. Markdown is the format LLMs read best, so there's nothing to parse or configure.\n\n| File | Who reads it | What it defines |\n|------|-------------|-----------------|\n| `AGENTS.md` | Coding agents | How to build the project |\n| `DESIGN.md` | Design agents | How the project should look and feel |\n\n**This repo provides ready-to-use DESIGN.md files** extracted from real websites. \n\n## Request a DESIGN.md\n\nYou can [request a DESIGN.md](https://getdesign.md/request) for specific website, including private requests delivered exclusively to you.\n\n<br/>\n\n<a href=\"https://getdesign.md/website-starter-kit\">\n<img src=\"https://cdn.voltagent.dev/awesome-repo/website-starter-kit-banner-dark-0315e5f9c1.png\" alt=\"launchkit\"  /><br/>\n</a>\n\n<br/>\n\n\n<div align=\"center\">\n\n<table>\n<tr>\n<td align=\"center\" width=\"100%\">\n\n<h4>👉 Feature your product alongside the developers, designers, and vibecoders shipping UI with AI coding agents and web builders.</h4>\n\n<sub>Ranked #150 globally on GitHub. A community resource used by developers, designers, and vibecoders.</sub>\n\n<a href=\"https://sponsors.voltagent.dev/#awesome-design-md\"><img src=\"https://img.shields.io/badge/📩_Become_a_Sponsor-Contact_Us-blue?style=for-the-badge&logoColor=white\" alt=\"Become a Sponsor\" /></a>\n\n\n</td>\n</tr>\n</table>\n\n</div>\n\n\n\n\n\n\n## Collection\n\n### AI & LLM Platforms\n\n- [**Anthropic**](design-md/anthropic/DESIGN.md) - AI safety lab. Warm ivory paper, sans lead-ins running into serif sentences, oat-toned pills\n- [**Character.AI**](design-md/character/DESIGN.md) - AI companion chat. Quiet zinc-grey shell, single near-black pill CTA, floating sign-up card\n- [**Claude**](https://getdesign.md/claude/design-md) - Anthropic's AI assistant. Warm terracotta accent, clean editorial layout\n- [**Cohere**](https://getdesign.md/cohere/design-md) - Enterprise AI platform. Vibrant gradients, data-rich dashboard aesthetic\n- [**DeepSeek**](design-md/deepseek/DESIGN.md) - Open-weight LLM lab. Glass prompt box in a pale blue sky, thin Montserrat headlines\n- [**ElevenLabs**](https://getdesign.md/elevenlabs/design-md) - AI voice platform. Dark cinematic UI, audio-waveform aesthetics\n- [**Gemini**](design-md/gemini/DESIGN.md) - Google's AI assistant. Warm off-white chat shell, floating prompt pill, soft sky-blue glow\n- [**Hugging Face**](design-md/huggingface/DESIGN.md) - AI model hub. Developer-dense white hub, black pill buttons, IBM Plex Mono repo names\n- [**Jobright**](https://getdesign.md/jobright/design-md) - AI job-hunting platform. Spring-mint green, black pill buttons, condensed Titillium headlines\n- [**LangChain**](design-md/langchain/DESIGN.md) - Agent engineering platform. Near-black canvas lit in ice blue, ultra-light headlines, monospaced UI voice\n- [**Midjourney**](design-md/midjourney/DESIGN.md) - AI image generation. Midnight-indigo landing in JetBrains Mono, glass pill buttons, near-white app shell\n- [**Minimax**](https://getdesign.md/minimax/design-md) - AI model provider. Bold dark interface with neon accents\n- [**Mistral AI**](https://getdesign.md/mistral.ai/design-md) - Open-weight LLM provider. French-engineered minimalism, purple-toned\n- [**Ollama**](https://getdesign.md/ollama/design-md) - Run LLMs locally. Terminal-first, monochrome simplicity\n- [**OpenAI**](design-md/openai/DESIGN.md) - AI research and products. Editorial near-monochrome stage, black ink on paper white, full-bleed imagery\n- [**OpenCode AI**](https://getdesign.md/opencode.ai/design-md) - AI coding platform. Developer-centric dark theme\n- [**Perplexity**](design-md/perplexity/DESIGN.md) - AI answer engine. Near-white app shell, teal-navy ink instead of black, translucent tonal fills\n- [**Replicate**](https://getdesign.md/replicate/design-md) - Run ML models via API. Clean white canvas, code-forward\n- [**Runway**](https://getdesign.md/runwayml/design-md) - AI creative-tools platform with an editorial film-festival aesthetic — cinematic dark heroes, paper-white reading bands, single proprietary sans, and pure black pill CTAs.\n- [**Together AI**](https://getdesign.md/together.ai/design-md) - Open-source AI infrastructure. Technical, blueprint-style design\n- [**v0**](design-md/v0/DESIGN.md) - AI app builder. Near-monochrome off-white canvas, single prompt box, tightly tracked Geist headlines\n- [**VoltAgent**](https://getdesign.md/voltagent/design-md) - AI agent framework. Void-black canvas, emerald accent, terminal-native\n- [**xAI**](https://getdesign.md/x.ai/design-md) - Elon Musk's AI lab. Stark monochrome, futuristic minimalism\n\n### Developer Tools & IDEs\n\n- [**Bitbucket**](design-md/bitbucket/DESIGN.md) - Git code hosting. One saturated Atlassian blue, Charlie Display headlines, pill CTAs, angled color bands\n- [**Cursor**](https://getdesign.md/cursor/design-md) - AI-first code editor. Sleek dark interface, gradient accents\n- [**Expo**](https://getdesign.md/expo/design-md) - React Native platform. Dark theme, tight letter-spacing, code-centric\n- [**GitHub**](design-md/github/DESIGN.md) - Code hosting platform. Graph-paper grid framing, light and pure-black themes, Mona Sans headlines\n- [**GitLab**](design-md/gitlab/DESIGN.md) - DevSecOps platform. Square-cornered graphite and paper-white bands, GitLab Sans, gradient accents\n- [**Jenkins**](design-md/jenkins/DESIGN.md) - Open-source automation server. Document-first white pages, charcoal top bar, cerulean footer\n- [**Lovable**](https://getdesign.md/lovable/design-md) - AI full-stack builder. Playful gradients, friendly dev aesthetic\n- [**Nuxt**](design-md/nuxt/DESIGN.md) - Vue framework. Dark-native neutrals, Outfit display type, single mint-green accent\n- [**Raycast**](https://getdesign.md/raycast/design-md) - Productivity launcher. Sleek dark chrome, vibrant gradient accents\n- [**Replit**](design-md/replit/DESIGN.md) - AI app builder and IDE. Warm cream canvas, glowing prompt box, orange actions, peach bento tiles\n- [**Retool**](design-md/retool/DESIGN.md) - Internal-tools builder. Warm charcoal and bone, light Saans headlines, bone pill buttons, hairline grids\n- [**Storybook**](design-md/storybook/DESIGN.md) - UI component workshop. Midnight-navy home with pink and blue glows, bright white catalog pages\n- [**Superhuman**](https://getdesign.md/superhuman/design-md) - Fast email client. Premium dark UI, keyboard-first, purple glow\n- [**Svelte**](design-md/svelte/DESIGN.md) - Web framework. Editorial near-white paper, DM Serif Display headlines, manual-like reading pages\n- [**Tailwind CSS**](design-md/tailwindcss/DESIGN.md) - Utility-first CSS framework. White drafting sheet with faint rules, huge tight Inter headlines\n- [**Vercel**](https://getdesign.md/vercel/design-md) - Frontend deployment platform. Black and white precision, Geist font\n- [**Vite**](design-md/vite/DESIGN.md) - Frontend build tool. Dark hairline-ruled cells, grainy electric-violet texture\n- [**Warp**](https://getdesign.md/warp/design-md) - Modern terminal. Dark IDE-like interface, block-based command UI\n\n### Backend, Database & DevOps\n\n- [**Algolia**](design-md/algolia/DESIGN.md) - Search and discovery API. Midnight-navy bands, tightly tracked Sora headlines, electric-blue gradient CTAs\n- [**CircleCI**](design-md/circleci/DESIGN.md) - CI/CD platform. Cool-grey bands with deep navy panels, light Inter headlines\n- [**ClickHouse**](https://getdesign.md/clickhouse/design-md) - Fast analytics database. Yellow-accented, technical documentation style\n- [**Composio**](https://getdesign.md/composio/design-md) - Tool integration platform. Modern dark with colorful integration icons\n- [**Databricks**](design-md/databricks/DESIGN.md) - Data and AI platform. White and warm-stone bands, deep navy-teal sections, DM Sans and DM Mono\n- [**Docker**](design-md/docker/DESIGN.md) - Container platform. Warm off-white with near-black and electric-blue bands, GT Planar type\n- [**HashiCorp**](https://getdesign.md/hashicorp/design-md) - Infrastructure automation. Enterprise-clean, black and white\n- [**Mixpanel**](design-md/mixpanel/DESIGN.md) - Product analytics. Pale hairline-ruled pages, Garnett type, prismatic violet-to-coral glow\n- [**MongoDB**](https://getdesign.md/mongodb/design-md) - Document database. Green leaf branding, developer documentation focus\n- [**Netlify**](design-md/netlify/DESIGN.md) - Web deployment ",
+      "rank": 5,
+      "weekly_stars": 3289
+    },
+    {
+      "full_name": "cathrynlavery/diagram-design",
+      "html_url": "https://github.com/cathrynlavery/diagram-design",
+      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "homepage": "https://diagramdesign.dev",
+      "language": "HTML",
+      "stars": 79325,
+      "forks": 5555,
+      "open_issues": 41,
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "codex",
+        "data-visualization",
+        "diagrams",
+        "drawio",
+        "mermaid",
+        "svg"
+      ],
+      "license": "MIT",
+      "created_at": "2026-04-16T18:01:16Z",
+      "updated_at": "2026-12-05T08:56:22Z",
+      "pushed_at": "2026-12-01T23:45:54Z",
+      "archived": false,
+      "readme": "<div align=\"center\">\n\n<h1>\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/hero/hero-dark.webp\">\n    <img alt=\"Diagram Design. Editorial diagrams your designer won't hate.\" src=\"docs/hero/hero-light.webp\">\n  </picture>\n</h1>\n\n**An agent skill that draws diagrams as one self-contained HTML + SVG file, in your brand.<br>54 diagram types. No shadows. No Mermaid slop.**\n\n[![GitHub stars](https://img.shields.io/github/stars/cathrynlavery/diagram-design?style=flat-square&color=bf4520)](https://github.com/cathrynlavery/diagram-design/stargazers)\n[![skills.sh installs](https://skills.sh/b/cathrynlavery/diagram-design?style=flat-square)](https://skills.sh/cathrynlavery/diagram-design/diagram-design)\n[![CI](https://img.shields.io/github/actions/workflow/status/cathrynlavery/diagram-design/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/cathrynlavery/diagram-design/actions/workflows/ci.yml)\n[![Plugin version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcathrynlavery%2Fdiagram-design%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&style=flat-square&color=555555)](CHANGELOG.md)\n[![MIT license](https://img.shields.io/badge/license-MIT-555555?style=flat-square)](LICENSE)\n\n<a href=\"https://trendshift.io/repositories/26141\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://trendshift.io/api/badge/repositories/26141\" alt=\"cathrynlavery/diagram-design on Trendshift\" width=\"250\" height=\"55\"/></a>\n\n**[Website](https://diagramdesign.dev) · [Gallery](https://cathrynlavery.github.io/diagram-design/) · [Changelog](CHANGELOG.md)**\n\n[Install](#install) · [What it makes](#what-it-makes) · [Quickstart](#quickstart) · [Match your brand](#onboarding-make-it-look-like-your-brand) · [Import](#import-from-drawio-mermaid-excalidraw-or-plantuml) · [Export](#export-to-png--svg) · [Contributing](#contributing)\n\n<code>npx skills add cathrynlavery/diagram-design</code>\n\n<br><br>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"docs/hero/demo.gif\">\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"docs/hero/demo-light.gif\">\n  <img src=\"docs/hero/demo.gif\" alt=\"A prompt typed into an agent session becomes a finished architecture diagram, then a plain first-pass diagram is redrawn with the skill, then the gallery of diagram types\" width=\"900\">\n</picture>\n\n</div>\n\n<br>\n\nAsk your agent in plain words:\n\n- *\"Make me an architecture diagram of my app: frontend, backend, database, Redis cache.\"*\n- *\"I need a quadrant showing Q2 projects by impact vs effort.\"*\n- *\"Give me a sequence of a bearer call with token refresh on 401.\"*\n- *\"Onboard diagram-design to https://yoursite.com\"* (pulls your palette and fonts so every diagram after this one matches your site)\n\nThe agent picks the type, states its plan, and writes one `.html` file you can open by double-clicking.\n\n---\n\n## Install\n\nWorks with any host that reads Agent Skills, including Cursor, Claude Code, Codex, Qoder, GitHub Copilot, Gemini CLI, Cline, Windsurf and Amp:\n\n```bash\nnpx skills add cathrynlavery/diagram-design\n```\n\nIn Claude Code, the plugin marketplace gets you updates and the slash commands:\n\n```text\n/plugin marketplace add cathrynlavery/diagram-design\n/plugin install diagram-design@diagram-design\n```\n\nOfficial builds come only from this repository. LittleMight, Cathryn Lavery's company, publishes the plugin directory listings; a listing under any other name is an unofficial copy. [PRIVACY.md](PRIVACY.md) lists what the skill sends over the network.\n\n<details>\n<summary><b>Claude Code</b>: turn on auto-update</summary>\n\nAfter installing, run `/plugin`, open **Marketplaces**, select **diagram-design**, and choose **Enable auto-update**. Claude Code disables auto-update by default for third-party marketplaces; after this toggle, it refreshes the marketplace and installed plugin in the background after startup. Run `/reload-plugins` when prompted, or let the next session load the update.\n\n</details>\n\n<details>\n<summary><b>Claude Desktop</b></summary>\n\nClaude Desktop's skill upload rejects a ZIP with more than 200 files, so the full `skills/diagram-design/` tree cannot be imported as-is. From a checkout, build a bounded ZIP:\n\n```bash\npython3 scripts/build-claude-skill-zip.py\n```\n\nThat writes `dist/diagram-design-claude-skill.zip` (gitignored). In Claude Desktop, open **Customize → Skills**, choose **Upload a skill**, and select that file. The archive is a top-level `diagram-design/` folder with `SKILL.md` at its root. It includes the references, packaged scripts, templates, and the default-light examples the skill copies or opens; it leaves out the gallery page and the dark, full, and animated example variants that the website and CI use.\n\nIf a later GitHub release attaches this ZIP, you can download that instead of building it. Rebuild from this repository after you pull updates.\n\n</details>\n\n<details>\n<summary><b>Cursor</b>, Cline, Gemini CLI, Windsurf, Amp, Zed, Warp, Roo, Kilo and other Agent Skills hosts</summary>\n\nThe cross-agent [`skills` CLI](https://skills.sh) resolves this repository, detects `skills/diagram-design/SKILL.md`, and installs the whole skill (`references/`, `assets/`, `scripts/`) into every host root you select, including Cursor's:\n\n```bash\nnpx skills add cathrynlavery/diagram-design\n```\n\nWhen the selected roots resolve to more than one skills directory, the CLI asks for an installation method and recommends **Symlink**: one canonical copy, linked into each root, so a later update reaches all of them at once. Pass `--copy` for independent copies per host instead. A selection that resolves to a single directory is copied, because the distinction is immaterial there. Where symlinks are unavailable (Windows without Developer Mode) the CLI falls back to copies and reports which roots it copied.\n\nThis is a standalone install, separate from the marketplaces below: it does not follow marketplace updates automatically. Pull merged updates with `npx skills update diagram-design`. It also installs the Agent Skill only, so the `/export-diagram`, `/import-mermaid`, `/import-plantuml`, `/profile`, and `/doctor` command surfaces stay with the native packages. On a host that has one of the marketplaces below, prefer the marketplace.\n\n> **One-time migration:** an existing standalone `npx skills add` copy will not start following the Codex marketplace automatically. Remove that standalone copy, then use the Codex marketplace commands. Likewise, uninstall a personal Cowork copy and reinstall Diagram Design from your organization's marketplace. Future marketplace version bumps then flow through each client's native update path.\n\n</details>\n\n<details>\n<summary><b>Codex</b></summary>\n\n```bash\ncodex plugin marketplace add cathrynlavery/diagram-design\ncodex plugin add diagram-design@diagram-design\n```\n\nCodex refreshes configured Git marketplaces at startup. To fetch immediately, run `codex plugin marketplace upgrade diagram-design` and start a new session.\n\n</details>\n\n<details>\n<summary><b>Qoder</b></summary>\n\nClone the repository, validate the native plugin, and install it locally:\n\n```bash\ngit clone https://github.com/cathrynlavery/diagram-design.git\nqoder plugins validate ./diagram-design\nqoder plugins install ./diagram-design\nqoder plugins list\n```\n\nQoder loads the canonical `skills/diagram-design/` tree and the shared command\ndefinitions directly; no Qoder-specific copy is maintained. For Qoder IDE,\nbuild a bounded ZIP from the tracked plugin surfaces and import it through\n**Extensions → Plugins → Add Plugins → Upload Plugin**:\n\n```bash\ngit -C diagram-design archive --format=zip \\\n  --output=../diagram-design-qoder.zip HEAD \\\n  .qoder-plugin commands skills LICENSE\n```\n\nStart a new task after installing or updating the plugin.\n\n</details>\n\n<details>\n<summary><b>GitHub Copilot</b></summary>\n\n```bash\ncopilot plugin marketplace add cathrynlavery/diagram-design\ncopilot plugin install diagram-design@diagram-design\n```\n\nCopilot installs the shared Diagram Design skill plus its doctor, export, import, and profile capabilities from the existing repository marketplace. Confirm discovery with `copilot skill list` (or `/skills` in an interactive session), then ask for a diagram in natural language. To fetch a merged update, run `copilot plugin marketplace update diagram-design`, then `copilot plugin update diagram-design@diagram-design`.\n\n</details>\n\n<details>\n<summary><b>Factory Droid</b></summary>\n\n```bash\ndroid plugin marketplace add https://github.com/cathrynlavery/diagram-design\ndroid plugin install diagram-design@diagram-design --scope user\n```\n\nDroid tracks Git plugins by commit rather than the manifest's display version. To fetch a merged update, run `droid plugin marketplace update diagram-design`, then `droid plugin update diagram-design@diagram-design --scope user`, and start a new session.\n\n</details>\n\n<details>\n<summary><b>Claude Cowork</b> (organization marketplace)</summary>\n\nOrganization GitHub marketplaces currently require a private or internal repository, so first mirror this public repository into one owned by your organization. In **Organization settings → Plugins**, choose **Add plugin → GitHub**, connect that mirror, and enable **Sync automatically** from the marketplace menu. Automatic sync runs when a pull request containing a plugin version bump is merged to the mirror's default branch; direct pushes do not trigger the webhook. Install Diagram Design from the resulting organization marketplace.\n\n</details>\n\n<details>\n<summary><b>Pi</b></summary>\n\n```bash\npi install https://github.com/cathrynlavery/diagram-design\n```\n\nRun `/reload` in an open Pi session. Pi makes the skill available for matching diagram requests; use `/skill:diagram-design` to invoke it explicitly. Pi also loads the `/export-diagram`, `/import-mermaid`, `/import-excalidraw`, `/import-plantuml`, `/profile`, and `/doctor` prompt templates. The unpinned Git install is intent",
+      "rank": 6,
+      "weekly_stars": 4880
+    },
+    {
+      "full_name": "HKUDS/CLI-Anything",
+      "html_url": "https://github.com/HKUDS/CLI-Anything",
+      "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+      "homepage": "https://clianything.cc/",
+      "language": "Python",
+      "stars": 71110,
+      "forks": 6699,
+      "open_issues": 387,
+      "topics": [],
+      "license": "Apache-2.0",
+      "created_at": "2026-03-08T13:52:57Z",
+      "updated_at": "2026-12-05T08:59:19Z",
+      "pushed_at": "2026-11-20T10:05:15Z",
+      "archived": false,
+      "readme": "<h1 align=\"center\"><img src=\"assets/icon.png\" alt=\"\" width=\"64\" style=\"vertical-align: middle;\">&nbsp; CLI-Anything: Making ALL Software Agent-Native</h1>\n\n<div align=\"center\">\n<a href=\"https://www.star-history.com/hkuds/cli-anything\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=trending&amp;theme=dark\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=trending\"><img alt=\"GitHub Trending Repository of the Day\" src=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=trending\" height=\"55\"></picture></a>&#32;<a href=\"https://trendshift.io/repositories/22991\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/22991\" alt=\"HKUDS/CLI-Anything | Trendshift\" height=\"55\"></a>&#32;<a href=\"https://www.star-history.com/hkuds/cli-anything\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=rank&amp;theme=dark\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=rank\"><img alt=\"Star History Rank\" src=\"https://api.star-history.com/badge?repo=HKUDS/CLI-Anything&amp;type=rank\" height=\"55\"></picture></a>\n</div>\n\n<p align=\"center\">\n  <strong>Today's Software Serves Humans👨‍💻. Tomorrow's Users will be Agents🤖.<br>\nCLI-Anything: Bridging the Gap Between AI Agents and the World's Software</strong><br>\n</p>\n\n**🌐 [CLI-Hub](https://hkuds.github.io/CLI-Anything/)**: `pip install cli-anything-hub` then `cli-hub install <name>` — browse, install, and manage all community-built CLIs. Want to add your own? [Open a PR](https://github.com/HKUDS/CLI-Anything/blob/main/CONTRIBUTING.md) — the hub updates instantly.\n\n**🎬 [See Demos](#-real-world-demos)**: Watch AI agents use generated CLIs plus preview, live preview, and trajectory loops to produce real artifacts — CAD builds, 3D scenes, diagrams, gameplay, subtitles, and more.\n\n**🙋 [Become a Contributor, or Request a CLI]**: [Join us](https://github.com/HKUDS/CLI-Anything/issues/new?template=contributor-signup.yml)! Sign up to build a new CLI harness — once reviewed and merged, you'll gain access as one of our community contributors! Wish CLI-Anything supported a specific software or service? Submit a [wishlist request](https://github.com/HKUDS/CLI-Anything/issues/new?template=cli-wishlist.yml)!\n\n<p align=\"center\">\n  <a href=\"#-quick-start\"><img src=\"https://img.shields.io/badge/Quick_Start-5_min-blue?style=for-the-badge\" alt=\"Quick Start\"></a>\n  <a href=\"https://hkuds.github.io/CLI-Anything/\"><img src=\"https://img.shields.io/badge/CLI_Hub-Browse_%26_Install-ff69b4?style=for-the-badge\" alt=\"CLI Hub\"></a>\n  <a href=\"#-demonstrations\"><img src=\"https://img.shields.io/badge/Demos-18_Apps-green?style=for-the-badge\" alt=\"Demos\"></a>\n  <a href=\"#-test-results\"><img src=\"https://img.shields.io/badge/Tests-2%2C461_Passing-brightgreen?style=for-the-badge\" alt=\"Tests\"></a>\n  <a href=\"https://arxiv.org/abs/2606.03854\"><img src=\"https://img.shields.io/badge/Tech_Report-arXiv%3A2606.03854-b31b1b?style=for-the-badge\" alt=\"Tech Report\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/License-Apache_2.0-yellow?style=for-the-badge\" alt=\"License\"></a>\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/python-≥3.10-blue?logo=python&logoColor=white\" alt=\"Python\">\n  <img src=\"https://img.shields.io/badge/click-≥8.0-green\" alt=\"Click\">\n  <img src=\"https://img.shields.io/badge/pytest-100%25_pass-brightgreen\" alt=\"Pytest\">\n  <img src=\"https://img.shields.io/badge/coverage-unit_%2B_e2e-orange\" alt=\"Coverage\">\n  <img src=\"https://img.shields.io/badge/output-JSON_%2B_Human-blueviolet\" alt=\"Output\">\n  <a href=\"https://github.com/HKUDS/.github/blob/main/profile/README.md\"><img src=\"https://img.shields.io/badge/Feishu-Group-E9DBFC?style=flat&logo=feishu&logoColor=white\" alt=\"Feishu\"></a>\n<a href=\"https://github.com/HKUDS/.github/blob/main/profile/README.md\"><img src=\"https://img.shields.io/badge/WeChat-Group-C5EAB4?style=flat&logo=wechat&logoColor=white\" alt=\"WeChat\"></a>\n</p>\n\n**One Command Line**: Make any software agent-ready for Pi, OpenClaw, nanobot, Cursor, Claude Code, etc.&nbsp;&nbsp;[**中文文档**](README_CN.md) | [**日本語ドキュメント**](README_JA.md) | [**Deutsch**](README_DE.md)\n\n<p align=\"center\">\n  <img src=\"assets/cli-typing.gif\" alt=\"CLI-Anything typing demo\" width=\"800\">\n</p>\n\n<p align=\"center\">\n  <img src=\"assets/teaser.png\" alt=\"CLI-Anything Teaser\" width=\"800\">\n</p>\n\n---\n\n## 📰 News\n\n> Thanks to all invaluable efforts from the community! More updates continuously on the way everyday..\n\n- **2026-05-30** 🧭 **Hermes skill** proposed (#320), adding a CLI-Anything orchestration skill with installer scripts and HARNESS fallback guidance. 🗺️ **ArcGIS Pro** was proposed for the public registry (#318) as a Windows/ArcPy CLI for cartography, geoprocessing, feature editing, and live-Pro MCP workflows.\n\n- **2026-05-27** 🔧 **CLI-Hub** registry date updates now handle `python -m pip` install commands (#312), improving package-date detection for registry automation.\n\n- **2026-05-23** 📝 **Obsidian Agent CLI** was proposed for the public registry (#307), bringing a PyPI-installed Obsidian automation CLI with persistent agent memory workflows and a pinned skill link.\n\n- **2026-05-21** 🔒 **Sketch CLI** token-file handling was hardened against path traversal and symlink escapes (#304).\n\n- **2026-05-20** 📓 **Joplin CLI** was proposed (#300) with notebooks, notes, to-dos, tags, attachments, search/sync, import/export, server/E2EE helpers, full docs, packaged skill docs, and a 134-test validation baseline.\n\n- **2026-05-20** 🎛️ **Rekordbox CLI** merged (#252) with guarded SQLCipher write paths, backup-required forced writes, smoke coverage, and root skill sync. 📚 **Calibre CLI** merged (#223) with library/search/metadata/conversion/export workflows, 41 unit tests, real-Calibre E2E evidence, and root skill validation. 🧊 **3MF CLI** merged (#209) with mesh inspection, hole resizing, repair, comparison, and preserved triangle attributes. 🎙️ **MiniMax CLI** merged (#189) with chat/TTS workflows, JSON-safe model/voice listing, REPL quote handling, and smoke/E2E coverage. 🎮 **UEAtelier** joined the registry (#297) as an Unreal Editor MCP self-extension workbench with a Python CLI proxy.\n\n- **2026-05-19** 🛠️ Existing harnesses got a quality/security pass — **Zoom** downloads recordings from direct URLs (#294), **Obsidian** search now uses the Local REST API vendor content types (#289), **LibreOffice** headless conversion is more robust on macOS (#290), and XML/SVG/ODF/MLT/MusicXML/CSL parsing now routes untrusted input through `defusedxml` (#296).\n\n- **2026-05-18** 📈 README presentation refreshed with the Trendshift badge and centered project header polish (#285, #286), keeping the landing section focused on discovery and project momentum.\n\n- **2026-05-17** 🌐 **CLI-Hub** registry handling was hardened (#281) — registry entries are now copied before `_source` tagging, preventing cached or mocked registry data from being mutated in place.\n\n- **2026-05-16** 🔧 **n8n** received the REPL banner crash fix that later merged into main (#280), restoring the no-subcommand interactive startup path with regression coverage.\n\n<details>\n<summary>Earlier news (Apr 10–18)</summary>\n\n- **2026-04-18** 🧩 **All SKILL.md files are now being unified under the top-level `skills/` directory** — every CLI skill can be installed from one canonical source with `npx skills add HKUDS/CLI-Anything --skill <skill-name> -g -y`. We also added root-skill validation CI, synced contribution / PR docs and REPL skill-path hints to the new layout, and refreshed the **CLI-Hub** install-first frontend around the new `npx skills` flow.\n\n- **2026-04-17** 🌐 **CLI-Hub** received another install UX pass — public registry metadata and skill coverage were tightened, visit counting was corrected, and the web hub was further refined. 🧪 **Shotcut** render output duration was fixed (#92). 📝 **SKILL** contribution paths were corrected for the new docs flow (#224), and the skill generator now safely handles empty intros (#203).\n\n- **2026-04-16** 🗺️ **QGIS CLI** merged (#207) — a full GIS / map authoring harness landed. 🧬 **UniMol Tools CLI** merged (#219) for molecular modeling workflows. 🌐 **CLI-Hub** also added more public CLIs, including **py4csr**, refreshed its generated meta-skill, corrected SKILL contribution docs, and fixed `apt-get` package extraction in skill generation (#204).\n\n- **2026-04-16** 📈 **Unreal Insights CLI** expanded — added background capture session control (`capture start/status/snapshot/stop`), engine-root-matched `UnrealInsights.exe` resolution/build flows, and refreshed docs/tests for the new orchestration workflow.\n\n- **2026-04-15** 🌐 **CLI-Hub** updated to **v0.2.0** — the PyPI package now supports public CLIs from multiple install sources (`pip`, `npm`, `brew`, bundled/system tools), backed by a new `public_registry.json`. The Hub frontend was redesigned with separate **CLI-Anything CLIs** and **Public CLIs** decks, and live end-to-end checks now cover real install, update, and uninstall flows across both pip and npm packages.\n\n- **2026-04-14** 🧭 **Safari CLI** merged (#212) and added to the Hub registry — browser automation via `safari-mcp`. 🎬 **Kdenlive** also received compatibility fixes for Gen 5 project output and invalid project generation.\n\n- **2026-04-13** 📓 **Obsidian CLI** merged (#211) — knowledge management harness via the Local REST API, with 48 unit tests and 7 E2E tests. ⛓️ **Eth2-Quickstart CLI** merged (#195) — Ethereum staking node management harness. 📚 **Zotero CLI** updated to v0.4.1 (#201) — now shipped from its standalone repo, and CLI-Hub gained support for remote `skill_md` URLs.\n\n- **2026-04-11** 🔗 **n8n CLI** merged (#188) — workflow automation harness for self-hosted automation ",
+      "rank": 7,
+      "weekly_stars": 4236
+    },
+    {
+      "full_name": "obra/superpowers",
+      "html_url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "homepage": "",
+      "language": "Shell",
+      "stars": 333009,
+      "forks": 29844,
+      "open_issues": 389,
+      "topics": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc",
+        "skills",
+        "subagent-driven-development",
+        "superpowers"
+      ],
+      "license": "MIT",
+      "created_at": "2025-10-09T19:45:18Z",
+      "updated_at": "2026-12-05T08:58:34Z",
+      "pushed_at": "2026-11-28T05:13:56Z",
+      "archived": false,
+      "readme": "# Superpowers\n\nSuperpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.\n\n## Table of Contents\n\n- [How it works](#how-it-works)\n- [Commercial Services](#commercial-services)\n- [Getting Started](#installation)\n  - [Claude Code](#claude-code)\n  - [Antigravity](#antigravity)\n  - [Codex App](#codex-app)\n  - [Codex CLI](#codex-cli)\n  - [Cursor](#cursor)\n  - [Devin CLI](#devin-cli)\n  - [Factory Droid](#factory-droid)\n  - [Gemini CLI](#gemini-cli)\n  - [GitHub Copilot CLI](#github-copilot-cli)\n  - [Grok Build CLI](#grok-build-cli)\n  - [Kimi Code](#kimi-code)\n  - [OpenCode](#opencode)\n  - [Pi](#pi)\n  - [Qwen Code](#qwen-code)\n  - [Hermes Agent](#hermes-agent)\n  - [Muse](#muse)\n- [The Basic Workflow](#the-basic-workflow)\n- [When Something Goes Wrong](#when-something-goes-wrong)\n- [Community](#community)\n- [What's Inside](#whats-inside)\n- [Philosophy](#philosophy)\n- [Contributing](#contributing)\n- [Updating](#updating)\n- [License](#license)\n- [Visual companion telemetry](#visual-companion-telemetry)\n\n## How it works\n\nIt starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do. \n\nOnce it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest. \n\nAfter you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. \n\nNext up, once you say \"go\", it launches a *subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.\n\nThere's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Superpowers.\n\n## Commercial Services\n\nIf you're using Superpowers in enterprise and could benefit from commercial support, additional tooling, or managed spending, please don't hesitate to drop us a line at sales@primeradiant.com.\n\n## Installation\n\nInstallation differs by harness. If you use more than one, install Superpowers separately for each one.\n\n### Claude Code\n\nSuperpowers is available via the [official Claude plugin marketplace](https://claude.com/plugins/superpowers)\n\n#### Official Marketplace\n\n- Install the plugin from Anthropic's official marketplace:\n\n  ```bash\n  /plugin install superpowers@claude-plugins-official\n  ```\n\n#### Superpowers Marketplace\n\nThe Superpowers marketplace provides Superpowers and some other related plugins for Claude Code.\n\n- Register the marketplace:\n\n  ```bash\n  /plugin marketplace add obra/superpowers-marketplace\n  ```\n\n- Install the plugin from this marketplace:\n\n  ```bash\n  /plugin install superpowers@superpowers-marketplace\n  ```\n\n### Antigravity\n\nInstall Superpowers as a plugin from this repository:\n\n```bash\nagy plugin install https://github.com/obra/superpowers\n```\n\nAntigravity lists each installed skill's description, and the description of\nthe `using-superpowers` skill prompts the model to load that skill at the start\nof a conversation. Reinstall with the same command to update.\n\n### Codex App\n\nSuperpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).\n\n- In the Codex app, click on Plugins in the sidebar.\n- You should see `Superpowers` in the Coding section.\n- Click the `+` next to Superpowers and follow the prompts.\n\n### Codex CLI\n\nSuperpowers is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).\n\n- Open the plugin search interface:\n\n  ```bash\n  /plugins\n  ```\n\n- Search for Superpowers:\n\n  ```bash\n  superpowers\n  ```\n\n- Select `Install Plugin`.\n\n### Cursor\n\n- In Cursor Agent chat, install from marketplace:\n\n  ```text\n  /add-plugin superpowers\n  ```\n\n- Or search for \"superpowers\" in the plugin marketplace.\n\n### Devin CLI\n\n- Install the plugin from this repository:\n\n  ```bash\n  devin plugins install obra/superpowers\n  ```\n\n- Update to the latest version with:\n\n  ```bash\n  devin plugins update superpowers\n  ```\n\n### Factory Droid\n\n- Register the marketplace:\n\n  ```bash\n  droid plugin marketplace add https://github.com/obra/superpowers\n  ```\n\n- Install the plugin:\n\n  ```bash\n  droid plugin install superpowers@superpowers\n  ```\n\n### Gemini CLI\n\n- Install the extension:\n\n  ```bash\n  gemini extensions install https://github.com/obra/superpowers\n  ```\n\n- Update later:\n\n  ```bash\n  gemini extensions update superpowers\n  ```\n\n### GitHub Copilot CLI\n\n- Register the marketplace:\n\n  ```bash\n  copilot plugin marketplace add obra/superpowers-marketplace\n  ```\n\n- Install the plugin:\n\n  ```bash\n  copilot plugin install superpowers@superpowers-marketplace\n  ```\n\n### Grok Build CLI\n\nSuperpowers is available via the [official Grok plugin marketplace](https://github.com/xai-org/plugin-marketplace).\n\n- Install the plugin from xAI's official marketplace:\n\n  ```bash\n  grok plugin install superpowers@xai-official --trust\n  ```\n\n- Or open the marketplace in the TUI, search for Superpowers, and install it:\n\n  ```text\n  /marketplace\n  ```\n\n### Kimi Code\n\nSuperpowers is available in Kimi Code's plugin marketplace.\n\n- Open Kimi Code's plugin manager:\n\n  ```text\n  /plugins\n  ```\n\n- Go to `Marketplace` > `Superpowers` and install it.\n\n- Or install directly from this repository:\n\n  ```text\n  /plugins install https://github.com/obra/superpowers\n  ```\n\n- Detailed docs: [docs/README.kimi.md](docs/README.kimi.md)\n\n### OpenCode\n\nOpenCode uses its own plugin install; install Superpowers separately even if you\nalready use it in another harness.\n\n- Tell OpenCode:\n\n  ```\n  Fetch and follow instructions from https://raw.githubusercontent.com/obra/superpowers/refs/heads/main/.opencode/INSTALL.md\n  ```\n\n- Detailed docs: [docs/README.opencode.md](docs/README.opencode.md)\n\n### Pi\n\nInstall Superpowers as a Pi package from this repository:\n\n```bash\npi install git:github.com/obra/superpowers\n```\n\nFor local development, run Pi with this checkout loaded as a temporary package:\n\n```bash\npi -e /path/to/superpowers\n```\n\nThe Pi package loads the Superpowers skills and a small extension that injects the `using-superpowers` bootstrap at session startup and again after compaction. Pi has native skills, so no compatibility `Skill` tool is required. Subagent and task-list tools remain optional Pi companion packages.\n\n### Qwen Code\n\nQwen Code installs plugins from Claude Code marketplaces directly.\n\n- Install the plugin from this repository, and pick `superpowers` when prompted:\n\n  ```bash\n  qwen extensions install obra/superpowers\n  ```\n\n- Update later:\n\n  ```bash\n  qwen extensions update superpowers\n  ```\n\n### Hermes Agent\n\nInstall Superpowers as a Hermes plugin from this repository:\n\n```bash\nhermes plugins install obra/superpowers --enable\n```\n\nRestart any active Hermes sessions after installing. Note: Hermes has no\npost-compaction hook, so a very long session that compacts over its first\nturn loses the bootstrap — start a fresh session if skills stop triggering.\n\n### Muse\n\nSuperpowers is available as a native Muse plugin — same repo, same skills, all harnesses. The `using-superpowers` bootstrap is injected via the native `SessionStart` hook alongside Claude Code, Codex, Cursor, Gemini, Pi, and the rest — no per-session opt-in.\n\n- Install from a local checkout:\n\n  ```bash\n  muse plugins install ./\n  muse plugins approve superpowers\n  ```\n\n  Or clone and install:\n\n  ```bash\n  git clone https://github.com/obra/superpowers.git\n  muse plugins install ./superpowers\n  muse plugins approve superpowers\n  ```\n\n- Update later:\n\n  ```bash\n  muse plugins update superpowers\n  ```\n\nRestart any active Muse sessions after installing so the `SessionStart` hook takes effect — skills are active immediately, hooks require approval on first install. To verify, start a fresh session and send `Let's make a react todo list` — a working install auto-triggers `brainstorming` before any code is written. Version is tracked in `.version-bump.json` so `scripts/bump-version.sh` keeps it in sync.\n\n## The Basic Workflow\n\n1. **brainstorming** - Activates before building anything. Draws out what you actually want, and why, through questions that get you describing it, then plays its understanding back for correction. Small changes get agreed in chat; projects get a written design document a builder could plan from.\n\n2. **using-git-worktrees** - Activates after design approval. Creates isolated workspace on new branch, runs project setup, verifies clean test baseline.\n\n3. **writing-plans** - Activates with approved design. Breaks work into bite-sized tasks (2-5 minutes each). Every task has exact file paths, complete code, verification steps.\n\n4. **subagent-driven-development** or **executing-plans** - Activates with plan. Either dispatches a fresh subagent per task with a review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest).\n\n5. **test-driven-development** - Activates during implementation. Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.\n\n6. **requesting-code-review** - Activates between tasks. Reviews against plan, reports issues by severity. Critical issues block progress.\n\n7. **finishing-a-development-branch** - Activates when tasks complete. Verifies tests, presents options (merge/PR/keep/discard), clea",
+      "rank": 8,
+      "weekly_stars": 6175
+    },
+    {
+      "full_name": "google-labs-code/stitch-skills",
+      "html_url": "https://github.com/google-labs-code/stitch-skills",
+      "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+      "homepage": "https://stitch.withgoogle.com/docs/mcp/setup",
+      "language": "TypeScript",
+      "stars": 16576,
+      "forks": 1909,
+      "open_issues": 22,
+      "topics": [],
+      "license": "Apache-2.0",
+      "created_at": "2026-01-16T17:17:17Z",
+      "updated_at": "2026-12-05T08:52:24Z",
+      "pushed_at": "2026-12-05T04:49:34Z",
+      "archived": false,
+      "readme": "# Stitch Design Skills\n\nA collection of agent skills and plugins for [Google Stitch](https://stitch.withgoogle.com), following the [Agent Skills](https://agentskills.io) open standard. Compatible with coding agents including Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, and OpenCode.\n\n## Prerequisites\n\nThese skills require the **Stitch MCP** server (`https://stitch.googleapis.com/mcp`).\n\n1. **Create a Stitch API key** at [stitch.withgoogle.com](https://stitch.withgoogle.com) (**Settings → API Keys**), or see the [Stitch MCP Setup Instructions](https://stitch.withgoogle.com/docs/mcp/setup/) for OAuth / Google Cloud authentication.\n2. **Add the `stitch` MCP server** for your agent below *(store API keys in your global/user config or environment variables — never commit keys to git)*:\n\n<details>\n<summary><strong>Antigravity</strong> — <code>~/.gemini/config/mcp_config.json</code></summary>\n\nAdd to `~/.gemini/config/mcp_config.json` (global), then verify under **Customizations → Installed → MCP Servers** (or `/mcp` in the CLI):\n\n```json\n{\n  \"mcpServers\": {\n    \"stitch\": {\n      \"serverUrl\": \"https://stitch.googleapis.com/mcp\",\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"YOUR_STITCH_API_KEY\"\n      }\n    }\n  }\n}\n```\n\n</details>\n\n<details>\n<summary><strong>Claude Code</strong> — <code>claude mcp add</code></summary>\n\n```bash\nclaude mcp add --transport http stitch https://stitch.googleapis.com/mcp \\\n  --header \"X-Goog-Api-Key: YOUR_STITCH_API_KEY\" \\\n  --scope user\n```\n\nVerify with `claude mcp list` or `/mcp` inside a session.\n\n</details>\n\n<details>\n<summary><strong>Codex</strong> — <code>~/.codex/config.toml</code></summary>\n\nExport `STITCH_API_KEY` in your shell, then add to `~/.codex/config.toml`:\n\n```toml\n[mcp_servers.stitch]\nurl = \"https://stitch.googleapis.com/mcp\"\n\n[mcp_servers.stitch.env_http_headers]\nX-Goog-Api-Key = \"STITCH_API_KEY\"\n```\n\n*(Alternatively, use `[mcp_servers.stitch.http_headers]` with a literal key value.)*\n\n</details>\n\n<details>\n<summary><strong>Cursor</strong> — <code>~/.cursor/mcp.json</code></summary>\n\nAdd to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project, using `${env:STITCH_API_KEY}` to avoid committing secrets):\n\n```json\n{\n  \"mcpServers\": {\n    \"stitch\": {\n      \"url\": \"https://stitch.googleapis.com/mcp\",\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"${env:STITCH_API_KEY}\"\n      }\n    }\n  }\n}\n```\n\n</details>\n\n<details>\n<summary><strong>OpenCode</strong> — <code>opencode.json</code></summary>\n\nExport `STITCH_API_KEY` in your shell, then add to `~/.config/opencode/opencode.json` (global) or project `opencode.json`:\n\n```json\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"stitch\": {\n      \"type\": \"remote\",\n      \"url\": \"https://stitch.googleapis.com/mcp\",\n      \"enabled\": true,\n      \"oauth\": false,\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"{env:STITCH_API_KEY}\"\n      }\n    }\n  }\n}\n```\n\n</details>\n\n<details>\n<summary><strong>VS Code / GitHub Copilot</strong> — <code>.vscode/mcp.json</code> (or user <code>mcp.json</code>)</summary>\n\n```json\n{\n  \"servers\": {\n    \"stitch\": {\n      \"type\": \"http\",\n      \"url\": \"https://stitch.googleapis.com/mcp\",\n      \"headers\": {\n        \"X-Goog-Api-Key\": \"${input:stitch_api_key}\"\n      }\n    }\n  },\n  \"inputs\": [\n    {\n      \"type\": \"promptString\",\n      \"id\": \"stitch_api_key\",\n      \"description\": \"Google Stitch API Key\",\n      \"password\": true\n    }\n  ]\n}\n```\n\n</details>\n\n> **Docs navigation:** If a link on [stitch.withgoogle.com/docs](https://stitch.withgoogle.com/docs/) redirects incorrectly, open the target path under the same host (e.g. `https://stitch.withgoogle.com/docs/learn/device-types/`).\n\n## Quick Start\n\n### 1. Ask Your Agent to Install (Easiest)\n\nPaste this prompt into your coding agent (Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, etc.):\n\n```text\nInstall all Stitch Design Skills from https://github.com/google-labs-code/stitch-skills for this coding agent (globally). Read the repository's README.md and use the recommended installation method for my platform, then check whether the Stitch MCP server is configured and guide me if any setup is still needed.\n```\n\n> [!TIP]\n> Swap `(globally)` for `(in this workspace only)` if you want project-scoped installation, or ask for a specific plugin bundle (`stitch-design`, `stitch-build`, or `stitch-utilities`).\n\n### 2. Install via CLI\n\nThis repository packages 16 skills into 3 skill-only plugins (`stitch-design`, `stitch-build`, `stitch-utilities`). Choose whichever cross-platform installer fits your agent:\n\n**Option A — Install skills (`npx skills`, broadest platform support)**  \nWorks across Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, and other Agent Skills–compatible clients:\n\n```bash\n# Install all 16 Stitch skills (auto-detects your installed agents)\nnpx skills add google-labs-code/stitch-skills --skill '*'\n\n# Target a specific agent globally (-g) or for the current workspace (omit -g)\nnpx skills add google-labs-code/stitch-skills --skill '*' -a <agent> -g\n\n# Or install skills selectively via an interactive prompt\nnpx skills add google-labs-code/stitch-skills\n```\n\n**Option B — Install plugin bundles (`npx plugins`, user scope)**  \nInstalls `stitch-design`, `stitch-build`, and `stitch-utilities` as plugins for `claude-code`, `cursor`, `codex`, `github-copilot`, `vscode`, `grok`, and `kimi`:\n\n```bash\n# Auto-detect installed targets (installs to user scope)\nnpx plugins add google-labs-code/stitch-skills\n\n# Or target a specific client explicitly\nnpx plugins add google-labs-code/stitch-skills --target claude-code\nnpx plugins add google-labs-code/stitch-skills --target cursor\nnpx plugins add google-labs-code/stitch-skills --target codex\n```\n\n> [!IMPORTANT]\n> Stitch Design Skills often have inter-dependencies (for example, `stitch::code-to-design` chains `stitch::extract-static-html`, `stitch::extract-design-md`, and `stitch::upload-to-stitch`). If you install selectively, include all required dependencies.\n\n| Platform | Skills CLI (`npx skills -a`) | Plugins CLI (`npx plugins -t`) | Native / Manual Option |\n| :--- | :--- | :--- | :--- |\n| **Antigravity** | `antigravity` / `antigravity-cli` | — | Local `agy plugin install` / `plugins/` |\n| **Claude Code** | `claude-code` | `claude-code` | — |\n| **Codex** | `codex` | `codex` | Codex Plugin Marketplace (CLI or UI) |\n| **Cursor** | `cursor` | `cursor` | — |\n| **GitHub Copilot / VS Code** | `github-copilot` | `github-copilot` / `vscode` | — |\n| **OpenCode** | `opencode` *(see naming note)* | — | Copy into `.opencode/skills/` + `opencode.json` |\n\n### 3. Platform-Specific & Manual Setup\n\nExpand your platform below for native plugin/skill commands or platform-specific caveats:\n\n<details>\n<summary><strong>Antigravity</strong> — toggleable plugin bundles (<code>agy plugin</code> or manual)</summary>\n\n> [!NOTE]\n> `npx plugins` does not support Antigravity yet. Use `npx skills add google-labs-code/stitch-skills --skill '*' -a antigravity -g` (or `-a antigravity-cli` for the CLI) above for a one-command install, or install the three plugin bundles below so you can toggle them under **Customizations → Installed**.\n\nClone the repository and install each plugin directory via the Antigravity CLI (syncs automatically with the Antigravity App):\n\n```bash\ngit clone https://github.com/google-labs-code/stitch-skills.git\n\nagy plugin install ./stitch-skills/plugins/stitch-design\nagy plugin install ./stitch-skills/plugins/stitch-build\nagy plugin install ./stitch-skills/plugins/stitch-utilities\n```\n\nOr copy (or symlink) the plugin directories into `~/.gemini/config/plugins/` (global) or `<your-project>/.agents/plugins/` (workspace):\n\n```bash\nmkdir -p ~/.gemini/config/plugins\ncp -R stitch-skills/plugins/stitch-design \\\n      stitch-skills/plugins/stitch-build \\\n      stitch-skills/plugins/stitch-utilities \\\n      ~/.gemini/config/plugins/\n```\n\nAlternatively, register the cloned `plugins/` directory without copying by adding it to `~/.gemini/config/plugins.json` (global) or `.agents/plugins.json` (workspace):\n\n```json\n{\n  \"entries\": [\n    { \"path\": \"/absolute/path/to/stitch-skills/plugins\" }\n  ]\n}\n```\n\nSkills load automatically on the next turn. See the [Antigravity Plugins docs](https://antigravity.google/docs/plugins) for details.\n\n</details>\n\n<details>\n<summary><strong>Codex</strong> — native plugin marketplace (CLI or UI)</summary>\n\nIn addition to `npx plugins add google-labs-code/stitch-skills --target codex`, you can register the Stitch Skills marketplace directly in Codex and install any combination of **`stitch-design`**, **`stitch-build`**, and **`stitch-utilities`**.\n\n**Via CLI:**\n\n```bash\ncodex plugin marketplace add google-labs-code/stitch-skills --ref main \\\n  --sparse .agents/plugins \\\n  --sparse plugins/stitch-design \\\n  --sparse plugins/stitch-build \\\n  --sparse plugins/stitch-utilities\n```\n\n> [!TIP]\n> The `--sparse` flags are optional — they limit the checkout to only the listed paths for a faster clone. Omit them to pull the entire repository.\n\n**Via the Codex UI:**\n\nNavigate to **Settings → Plugin Marketplaces → Add** and fill in:\n\n| Field | Value |\n| :--- | :--- |\n| **Source** | `https://github.com/google-labs-code/stitch-skills` |\n| **Git ref** | `main` |\n| **Sparse paths** | *(optional)* `.agents/plugins`, `plugins/stitch-design`, `plugins/stitch-build`, `plugins/stitch-utilities` |\n\n</details>\n\n<details>\n<summary><strong>OpenCode</strong> — manual skill copy &amp; naming note</summary>\n\nOpenCode does **not** use `npx plugins` or the Codex/Claude marketplace layout. Although `npx skills ... -a opencode` is supported, **8 of the 16 skills use `stitch::…` names** that require manual renaming for OpenCode.\n\nCopy the skill folders you need into `.opencode/skills/` (OpenCode also discovers `.claude/skills/` and `.agents/skills/`; see [OpenCode skills docs](https://opencode.ai/docs/skills/)):\n\n```bash\nmkdir -p .opencode/skills\ncp -R plugins/stitch-design/skills/generate-design .opencode/s",
+      "rank": 9,
+      "weekly_stars": 2963
+    },
+    {
+      "full_name": "stablyai/orca",
+      "html_url": "https://github.com/stablyai/orca",
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "homepage": "https://orca.dev",
+      "language": "TypeScript",
+      "stars": 157137,
+      "forks": 10106,
+      "open_issues": 10951,
+      "topics": [
+        "agent-ide",
+        "ai-agents",
+        "automation",
+        "bot",
+        "claude-code",
+        "codex",
+        "ghostty",
+        "grok-bot",
+        "hermes-agent",
+        "mobile-app",
+        "muse",
+        "openclaw",
+        "opencode",
+        "orchestration",
+        "pi",
+        "runtime",
+        "swarm",
+        "terminal",
+        "worktrees",
+        "yc-backed"
+      ],
+      "license": "MIT",
+      "created_at": "2026-03-17T03:28:57Z",
+      "updated_at": "2026-12-05T08:59:05Z",
+      "pushed_at": "2026-12-05T08:58:50Z",
+      "archived": false,
+      "readme": "<h1 align=\"center\">\n  <a href=\"https://orca.dev\"><img src=\"resources/build/icon.png\" alt=\"Orca\" width=\"64\" valign=\"middle\" /></a> Orca\n</h1>\n\n<p align=\"center\">\n  <a href=\"https://github.com/stablyai/orca\"><img src=\"https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C\" alt=\"GitHub stars\" /></a>\n  <a href=\"https://github.com/stablyai/orca/releases\"><img src=\"docs/assets/readme-downloads.svg\" alt=\"Total downloads across all releases\" /></a>\n  <img src=\"https://img.shields.io/badge/license-MIT-08C?style=flat\" alt=\"License: MIT\" />\n  <a href=\"https://discord.gg/fzjDKHxv8Q\"><img src=\"https://img.shields.io/badge/Discord-5865F2?logo=discord&logoColor=white\" alt=\"Join the Orca Discord\" /></a>\n  <a href=\"https://x.com/orca_build\"><img src=\"https://img.shields.io/badge/X-000000?logo=x&logoColor=white\" alt=\"Follow Orca on X\" /></a>\n  <img src=\"https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-4493F8?style=flat-square\" alt=\"Supported platforms: macOS, Windows, and Linux\" />\n</p>\n\n<p align=\"center\">\n  <sub><a href=\"docs/readme/README.zh-CN.md\">中文</a> · <a href=\"docs/readme/README.ja.md\">日本語</a> · <a href=\"docs/readme/README.ko.md\">한국어</a> · <a href=\"docs/readme/README.es.md\">Español</a> · <a href=\"docs/readme/README.fr.md\">Français</a> · <a href=\"docs/readme/README.pt.md\">Português</a> · <a href=\"docs/readme/README.tr.md\">Türkçe</a> · <a href=\"docs/readme/README.ru.md\">Русский</a></sub>\n</p>\n\n<h2 align=\"center\">Bots inside your agent IDE.</h2>\n\n<p align=\"center\">\n  Open source. Bring your own everything: your Claude Code or Codex, your local or remote machines, your tools. Ask from Slack or your phone. When it needs you, it's one tab away.\n</p>\n\n<h3 align=\"center\"><a href=\"https://orca.dev/download\"><ins>Download Orca</ins></a> &nbsp;·&nbsp; <a href=\"https://orca.dev/bots\"><ins>Explore bots →</ins></a></h3>\n\n<p align=\"center\">\n  <img src=\"docs/assets/readme-hero.jpg\" alt=\"Orca desktop app with a coordinator agent running worker agents in parallel workspaces, and the Orca mobile app in the corner\" width=\"960\" />\n</p>\n\n## Features\n\n<table>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Orca Bots\n\nAsk a bot in Slack, Linear, or GitHub to fix a bug, and come back to a tested pull request. It runs on your own Claude Code or Codex. Open its work in Orca to review it or step in.\n\n[Overview](https://orca.dev/bots) · [Security](https://orca.dev/docs/bots/security) · [Docs →](https://orca.dev/docs/bots)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/bots\"><picture><source srcset=\"docs/assets/readme-features/bots.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/bots.poster.jpg\" alt=\"A bot in Orca that fixed a checkout bug with two workers, linked the pull request, and is waiting on a question under Needs you\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Chat or Terminal\n\nRun any agent in Chat UI or as the raw CLI, and move a conversation between the two without losing context.\n\n[Docs →](https://orca.dev/docs/agents/native-chat)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/agents/native-chat\"><picture><source srcset=\"docs/assets/readme-features/chat-or-terminal.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/chat-or-terminal.poster.jpg\" alt=\"The same agent conversation in Chat UI and in the terminal, side by side\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Orchestrate Agents\n\nHand a big task to one agent. It splits the work, starts worker agents in their own workspaces, and brings their results back to you.\n\n[Docs →](https://orca.dev/docs/cli/orchestration)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/cli/orchestration\"><picture><source srcset=\"docs/assets/readme-features/orchestration.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/orchestration.poster.jpg\" alt=\"A coordinator agent splitting a task between two worker agents and reporting their results\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Run Anywhere\n\nPair a Remote Orca Server, work on any SSH host, or give a worktree its own cloud VM. Your agents keep running when your laptop sleeps.\n\n[Docs →](https://orca.dev/docs/ways-to-run)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/ways-to-run\"><picture><source srcset=\"docs/assets/readme-features/remote.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/remote.poster.jpg\" alt=\"Choosing which machine a new worktree runs on, from this computer to an SSH host or a per-workspace environment\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Mobile App\n\nPair Orca with the mobile app to get pinged when an agent needs you, reply in chat, and keep work moving on any of your machines when you are away from your desk.\n\n[iOS App Store](https://apps.apple.com/us/app/orca-ide/id6766130217) · [Google Play](https://play.google.com/store/apps/details?id=dev.orca.app) · [Android APK 0.0.73](https://github.com/stablyai/orca/releases/download/android-v0.0.73/app-release.apk) · [Docs →](https://orca.dev/docs/mobile)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/mobile\"><picture><source srcset=\"docs/assets/readme-features/mobile-companion.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/mobile-companion.poster.jpg\" alt=\"The Orca mobile app getting a notification that Claude needs input, opening the session, and replying so the agent opens the PR\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Review AI Output\n\nReview diffs, leave notes on exact changed lines, and send focused feedback back to an agent.\n\n[Docs →](https://orca.dev/docs/review/annotate-ai-diff)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/review/annotate-ai-diff\"><picture><source srcset=\"docs/assets/readme-features/annotate-ai-diffs.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/annotate-ai-diffs.poster.jpg\" alt=\"A note on a changed diff line sent back to the agent\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Git Integration\n\nDraft commit messages and pull requests from the diff, then send failing checks or PR review comments back to an agent to fix.\n\n[Docs →](https://orca.dev/docs/review/commit-push)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/review/commit-push\"><picture><source srcset=\"docs/assets/readme-features/git-integration.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/git-integration.poster.jpg\" alt=\"Drafting a commit and pull request, then sending a review comment back to the agent\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Parallel Worktrees\n\nQuickly split tasks into isolated environments, so multiple agents can work side by side without interfering with each other.\n\n[Docs →](https://orca.dev/docs/model/worktrees)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/model/worktrees\"><picture><source srcset=\"docs/assets/readme-features/parallel-worktrees.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/parallel-worktrees.poster.jpg\" alt=\"Creating a new worktree with its own agent next to other running worktrees\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Design Mode\n\nClick any element in Orca's browser to copy its HTML, styles, and selector, then paste it into your agent's chat.\n\n[Docs →](https://orca.dev/docs/browser/design-mode)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/browser/design-mode\"><picture><source srcset=\"docs/assets/readme-features/design-mode.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/design-mode.poster.jpg\" alt=\"Picking a button in Orca's browser and sending it to the agent's chat\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### GitHub &amp; Linear, Native\n\nSee your GitHub and Linear tasks in one place, and start a workspace for each when you're ready to build.\n\n[Docs →](https://orca.dev/docs/review/linear)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/review/linear\"><picture><source srcset=\"docs/assets/readme-features/github-linear-tasks.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/github-linear-tasks.poster.jpg\" alt=\"GitHub and Linear issues in Orca, with a workspace started from a Linear issue\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Orca CLI\n\nAnything you can do in Orca, your agents can do too: create worktrees, start workers, drive the browser and desktop apps, and schedule automations, all from the command line.\n\n[Docs →](https://orca.dev/docs/cli/overview)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/cli/overview\"><picture><source srcset=\"docs/assets/readme-features/orca-cli.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/orca-cli.poster.jpg\" alt=\"An agent running orca worktree create to start a worker in a new worktree\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Plugins\n\nThemes, editors, languages, and panels from the community, installed in a click.\n\n[Browse plugins →](https://orca.dev/plugins)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/plugins\"><picture><source srcset=\"docs/assets/readme-features/plugins.webp\" type=\"image/webp\"><img src=\"docs/assets/readme-features/plugins.poster.jpg\" alt=\"Installing the Orca Midnight theme from the plugin catalog\" width=\"100%\" /></picture></a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"middle\">\n\n### Split Anything\n\nPut agents, terminals, browsers, and diffs side by side in split panes shaped to the task.\n\n[Docs →](https://orca.dev/docs/model/tabs-panes-splits)\n\n</td>\n<td width=\"50%\">\n  <a href=\"https://orca.dev/docs/model/tabs-panes-splits\"><picture><source srcset=\"docs/assets/readme-features/split-anything.webp\" type=\"image/webp\"><img src=\"docs/assets",
+      "rank": 10,
+      "weekly_stars": 14211
+    }
+  ],
+  "analysis": {
+    "trend_summary": "本周前十项目合计获得约 47,791 个新增 Star，anthropics/formal-math、p-e-w/heretic、zhouxiaoka/autoclip 位居前三。主要开发语言集中在 Python、TypeScript、Lean。头部项目体现的方向包括：仓库未提供项目简介；Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more；AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+    "top_picks": [
+      "anthropics/formal-math",
+      "p-e-w/heretic",
+      "zhouxiaoka/autoclip"
+    ],
+    "projects": [
+      {
+        "full_name": "anthropics/formal-math",
+        "tagline": "仓库未提供项目简介。",
+        "overview": "仓库未提供项目简介。 主要语言为 Lean，公开主题包括：未设置主题标签。",
+        "core_features": [
+          "仓库未提供项目简介。",
+          "主要技术栈：Lean"
+        ],
+        "problems": [
+          "具体解决的问题请结合仓库 README 与文档核实。"
+        ],
+        "use_cases": [
+          "适合关注 未设置主题标签 的开发者进一步评估。"
+        ],
+        "audience": [
+          "使用或评估 Lean 项目的开发者。"
+        ],
+        "differentiators": [
+          "当前公开热度为 1,967 Stars、254 Forks。"
+        ],
+        "quick_start": "请打开仓库 README，按项目维护者提供的安装与运行步骤操作。",
+        "maturity": "需结合版本、提交频率和 Issue 状态进一步判断。",
+        "limitations": [
+          "许可证：Apache-2.0；使用前请核对适用范围。",
+          "本段为服务降级时的元数据摘要，未使用 AI 深度分析。"
+        ],
+        "potential": [
+          "进入 GitHub Trending 周榜，近期社区关注度较高。"
+        ]
+      },
+      {
+        "full_name": "p-e-w/heretic",
+        "tagline": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+        "overview": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more 主要语言为 Python，公开主题包括：abliteration、anti-censorship、anticensorship、censorship。",
+        "core_features": [
+          "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+          "主要技术栈：Python"
+        ],
+        "problems": [
+          "具体解决的问题请结合仓库 README 与文档核实。"
+        ],
+        "use_cases": [
+          "适合关注 abliteration、anti-censorship、anticensorship、censorship 的开发者进一步评估。"
+        ],
+        "audience": [
+          "使用或评估 Python 项目的开发者。"
+        ],
+        "differentiators": [
+          "当前公开热度为 45,577 Stars、8,650 Forks。"
+        ],
+        "quick_start": "请打开仓库 README，按项目维护者提供的安装与运行步骤操作。",
+        "maturity": "已归档",
+        "limitations": [
+          "许可证：AGPL-3.0；使用前请核对适用范围。",
+          "本段为服务降级时的元数据摘要，未使用 AI 深度分析。"
+        ],
+        "potential": [
+          "进入 GitHub Trending 周榜，近期社区关注度较高。"
+        ]
+      },
+      {
+        "full_name": "zhouxiaoka/autoclip",
+        "tagline": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+        "overview": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。 主要语言为 Python，公开主题包括：ai-agent、ai-video-editor、claude-code、content-repurposing。",
+        "core_features": [
+          "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+          "主要技术栈：Python"
+        ],
+        "problems": [
+          "具体解决的问题请结合仓库 README 与文档核实。"
+        ],
+        "use_cases": [
+          "适合关注 ai-agent、ai-video-editor、claude-code、content-repurposing 的开发者进一步评估。"
+        ],
+        "audience": [
+          "使用或评估 Python 项目的开发者。"
+        ],
+        "differentiators": [
+          "当前公开热度为 22,198 Stars、3,086 Forks。"
+        ],
+        "quick_start": "请打开仓库 README，按项目维护者提供的安装与运行步骤操作。",
+        "maturity": "需结合版本、提交频率和 Issue 状态进一步判断。",
+        "limitations": [
+          "许可证：MIT；使用前请核对适用范围。",
+          "本段为服务降级时的元数据摘要，未使用 AI 深度分析。"
+        ],
+        "potential": [
+          "进入 GitHub Trending 周榜，近期社区关注度较高。"
+        ]
+      },
+      {
+        "full_name": "mvanhorn/last30days-skill",
+        "tagline": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+        "overview": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources. 主要语言为 Python，公开主题包括：agent-skills、artificial-intelligence、automation、bot。",
+        "core_features": [
+          "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+          "主要技术栈：Python"
+        ],
+        "problems": [
+          "具体解决的问题请结合仓库 README 与文档核实。"
+        ],
+        "use_cases": [
+          "适合关注 agent-skills、artificial-intelligence、automation、bot 的开发者进一步评估。"
+        ],
+        "audience": [
+          "使用或评估 Python 项目的开发者。"
+        ],
+        "differentiators": [
+          "当前公开热度为 80,821 Stars、7,507 Forks。"
+        ],
+        "quick_start": "请打开仓库 README，按项目维护者提供的安装与运行步骤操作。",
+        "maturity": "需结合版本、提交频率和 Issue 状态进一步判断。",
+        "limitations": [
+          "许可证：MIT；使用前请核对适用范围。",
+          "本段为服务降级时的元数据摘要，未使用 AI 深度分析。"
+        ],
+        "potential": [
+          "进入 GitHub Trending 周榜，近期社区关注度较高。"
+        ]
+      },
+      {
+        "full_name": "VoltAgent/awesome-design-md",
+        "tagline": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+        "overview": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI. 主要语言为 未知，公开主题包括：awesome-list、design-md、design-system、design-tokens。",
+        "core_features": [
+          "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+          "主要技术栈：未知"
+        ],
+        "problems": [
+          "具体解决的问题请结合仓库 README 与文档核实。"
+        ],
+        "use_cases": [
+          "适合关注 awesome-list、design-md、design-system、design-tokens 的开发者进一步评估。"
+        ],
+        "audience": [
+          "使用或评估 未知 项目的开发者。"
+        ],
+        "differentiators": [
+          "当前公开热度为 133,850 Stars、14,672 Forks。"
+        ],
+        "quick_start": "请打开仓库 README，按项目维护者提供的安装与运行步骤操作。",
+        "maturity": "需结合版本、提交频率和 Issue 状态进一步判断。",
+        "limitations": [
+          "许可证：MIT；使用前请核对适用范围。",
+          "本段为服务降级时的元数据摘要，未使用 AI 深度分析。"
+        ],
+        "potential": [
+          "进入 GitHub Trending 周榜，近期社区关注度较高。"
+        ]
+      },
+      {
+        "full_name": "cathrynlavery/diagram-design",
+        "tagline": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+        "overview": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop. 主要语言为 HTML，公开主题包括：agent-skills、claude-code、codex、data-visualization。",
+        "core_features": [
+          "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+          "主要技术栈：HTML"
+        ],
+        "problems": [
+          "具体解决的问题请结合仓库 README 与文档核实。"
+        ],
+        "use_cases": [
+          "适合关注 agent-skills、claude-code、codex、data-visualization 的开发者进一步评估。"
+        ],
+        "audience": [
+          "使用或评估 HTML 项目的开发者。"
+        ],
+        "differentiators": [
+          "当前公开热度为 79,325 Stars、5,555 Forks。"
+        ],
+        "quick_start": "请打开仓库 README，按项目维护者提供的安装与运行步骤操作。",
+        "maturity": "需结合版本、提交频率和 Issue 状态进一步判断。",
+        "limitations": [
+          "许可证：MIT；使用前请核对适用范围。",
+          "本段为服务降级时的元数据摘要，未使用 AI 深度分析。"
+        ],
+        "potential": [
+          "进入 GitHub Trending 周榜，近期社区关注度较高。"
+        ]
+      },
+      {
+        "full_name": "HKUDS/CLI-Anything",
+        "tagline": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+        "overview": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/ 主要语言为 Python，公开主题包括：未设置主题标签。",
+        "core_features": [
+          "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+          "主要技术栈：Python"
+        ],
+        "problems": [
+          "具体解决的问题请结合仓库 README 与文档核实。"
+        ],
+        "use_cases": [
+          "适合关注 未设置主题标签 的开发者进一步评估。"
+        ],
+        "audience": [
+          "使用或评估 Python 项目的开发者。"
+        ],
+        "differentiators": [
+          "当前公开热度为 71,110 Stars、6,699 Forks。"
+        ],
+        "quick_start": "请打开仓库 README，按项目维护者提供的安装与运行步骤操作。",
+        "maturity": "需结合版本、提交频率和 Issue 状态进一步判断。",
+        "limitations": [
+          "许可证：Apache-2.0；使用前请核对适用范围。",
+          "本段为服务降级时的元数据摘要，未使用 AI 深度分析。"
+        ],
+        "potential": [
+          "进入 GitHub Trending 周榜，近期社区关注度较高。"
+        ]
+      },
+      {
+        "full_name": "obra/superpowers",
+        "tagline": "An agentic skills framework & software development methodology that works.",
+        "overview": "An agentic skills framework & software development methodology that works. 主要语言为 Shell，公开主题包括：ai、brainstorming、coding、obra。",
+        "core_features": [
+          "An agentic skills framework & software development methodology that works.",
+          "主要技术栈：Shell"
+        ],
+        "problems": [
+          "具体解决的问题请结合仓库 README 与文档核实。"
+        ],
+        "use_cases": [
+          "适合关注 ai、brainstorming、coding、obra 的开发者进一步评估。"
+        ],
+        "audience": [
+          "使用或评估 Shell 项目的开发者。"
+        ],
+        "differentiators": [
+          "当前公开热度为 333,009 Stars、29,844 Forks。"
+        ],
+        "quick_start": "请打开仓库 README，按项目维护者提供的安装与运行步骤操作。",
+        "maturity": "需结合版本、提交频率和 Issue 状态进一步判断。",
+        "limitations": [
+          "许可证：MIT；使用前请核对适用范围。",
+          "本段为服务降级时的元数据摘要，未使用 AI 深度分析。"
+        ],
+        "potential": [
+          "进入 GitHub Trending 周榜，近期社区关注度较高。"
+        ]
+      },
+      {
+        "full_name": "google-labs-code/stitch-skills",
+        "tagline": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+        "overview": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor. 主要语言为 TypeScript，公开主题包括：未设置主题标签。",
+        "core_features": [
+          "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+          "主要技术栈：TypeScript"
+        ],
+        "problems": [
+          "具体解决的问题请结合仓库 README 与文档核实。"
+        ],
+        "use_cases": [
+          "适合关注 未设置主题标签 的开发者进一步评估。"
+        ],
+        "audience": [
+          "使用或评估 TypeScript 项目的开发者。"
+        ],
+        "differentiators": [
+          "当前公开热度为 16,576 Stars、1,909 Forks。"
+        ],
+        "quick_start": "请打开仓库 README，按项目维护者提供的安装与运行步骤操作。",
+        "maturity": "需结合版本、提交频率和 Issue 状态进一步判断。",
+        "limitations": [
+          "许可证：Apache-2.0；使用前请核对适用范围。",
+          "本段为服务降级时的元数据摘要，未使用 AI 深度分析。"
+        ],
+        "potential": [
+          "进入 GitHub Trending 周榜，近期社区关注度较高。"
+        ]
+      },
+      {
+        "full_name": "stablyai/orca",
+        "tagline": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+        "overview": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime. 主要语言为 TypeScript，公开主题包括：agent-ide、ai-agents、automation、bot。",
+        "core_features": [
+          "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+          "主要技术栈：TypeScript"
+        ],
+        "problems": [
+          "具体解决的问题请结合仓库 README 与文档核实。"
+        ],
+        "use_cases": [
+          "适合关注 agent-ide、ai-agents、automation、bot 的开发者进一步评估。"
+        ],
+        "audience": [
+          "使用或评估 TypeScript 项目的开发者。"
+        ],
+        "differentiators": [
+          "当前公开热度为 157,137 Stars、10,106 Forks。"
+        ],
+        "quick_start": "请打开仓库 README，按项目维护者提供的安装与运行步骤操作。",
+        "maturity": "需结合版本、提交频率和 Issue 状态进一步判断。",
+        "limitations": [
+          "许可证：MIT；使用前请核对适用范围。",
+          "本段为服务降级时的元数据摘要，未使用 AI 深度分析。"
+        ],
+        "potential": [
+          "进入 GitHub Trending 周榜，近期社区关注度较高。"
+        ]
+      }
+    ]
+  }
+}
